@@ -1,0 +1,146 @@
+/* Liquid Metal Button: plain CSS version (no React, no Tailwind)
+   Usage: <button class="lm-btn">Get Started</button>
+          <button class="lm-btn lm-icon" aria-label="Send">…svg…</button>
+          <a class="lm-btn" href="#">Link</a>                              */
+
+.lm-btn {
+  --lm-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --lm-shadow-idle: 0 0 0 1px rgba(0,0,0,.3), 0 36px 14px rgba(0,0,0,.02), 0 20px 12px rgba(0,0,0,.08), 0 9px 9px rgba(0,0,0,.12), 0 2px 5px rgba(0,0,0,.15);
+  --lm-shadow-hover: 0 0 0 1px rgba(0,0,0,.4), 0 12px 6px rgba(0,0,0,.05), 0 8px 5px rgba(0,0,0,.1), 0 4px 4px rgba(0,0,0,.15), 0 1px 2px rgba(0,0,0,.2);
+  --lm-shadow-pressed: 0 0 0 1px rgba(0,0,0,.5), 0 1px 2px rgba(0,0,0,.3);
+
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 46px;
+  min-width: 142px;
+  padding: 0 26px;
+  margin: 0;
+  border: 0;
+  border-radius: 100px;
+  background: transparent;
+  color: #a3a3a3;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  vertical-align: middle;
+  box-shadow: var(--lm-shadow-idle);
+  transform: translateY(0) scale(1);
+  transition: transform .8s var(--lm-ease), box-shadow .15s cubic-bezier(.4,0,.2,1);
+}
+.lm-btn.lm-icon { width: 46px; min-width: 46px; padding: 0; }
+.lm-btn.lm-hover { box-shadow: var(--lm-shadow-hover); }
+.lm-btn.lm-pressed {
+  transform: translateY(1px) scale(.98);
+  box-shadow: var(--lm-shadow-pressed);
+  transition: transform .15s ease, box-shadow .15s cubic-bezier(.4,0,.2,1);
+}
+.lm-btn:focus { outline: none; }
+.lm-btn:focus-visible { outline: 2px solid #d4d7dd; outline-offset: 3px; }
+
+/* Layer 1: liquid metal ring (WebGL canvas, or CSS fallback) */
+.lm-btn .lm-shader {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(115deg, #3d4046 0%, #e9ebee 18%, #6f737a 34%, #ffffff 50%, #5d6168 66%, #d9dce1 82%, #3d4046 100%);
+  background-size: 300% 100%;
+  animation: lm-sheen 6s linear infinite;
+}
+.lm-btn .lm-shader.lm-live { animation: none; background: #1a1a1a; }
+.lm-btn .lm-shader canvas {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  border-radius: inherit;
+}
+
+/* Layer 2: dark body */
+.lm-btn .lm-body {
+  position: absolute;
+  inset: 2px;
+  z-index: 1;
+  border-radius: inherit;
+  background: linear-gradient(180deg, #202020 0%, #000 100%);
+  pointer-events: none;
+  transition: box-shadow .15s cubic-bezier(.4,0,.2,1);
+}
+.lm-btn.lm-pressed .lm-body {
+  box-shadow: inset 0 2px 4px rgba(0,0,0,.4), inset 0 1px 2px rgba(0,0,0,.3);
+}
+
+/* Layer 3: text / icon */
+.lm-btn .lm-label {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow: 0 1px 2px rgba(0,0,0,.5);
+}
+.lm-btn .lm-label svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,.5));
+}
+
+/* Layer 4: click ripples */
+.lm-btn .lm-ripples {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+.lm-btn .lm-ripple {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.4) 0%, rgba(255,255,255,0) 70%);
+  transform: translate(-50%, -50%) scale(0);
+  animation: lm-ripple .6s ease-out forwards;
+}
+
+/* Disabled */
+.lm-btn:disabled, .lm-btn[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: .45;
+  filter: grayscale(1);
+}
+.lm-btn:disabled .lm-shader, .lm-btn[aria-disabled="true"] .lm-shader { animation: none; }
+
+@keyframes lm-ripple {
+  0%   { transform: translate(-50%, -50%) scale(0); opacity: .6; }
+  100% { transform: translate(-50%, -50%) scale(4); opacity: 0; }
+}
+@keyframes lm-sheen {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lm-btn, .lm-btn.lm-pressed { transition: none; }
+  .lm-btn .lm-shader { animation: none; }
+  .lm-btn .lm-ripple { display: none; }
+  }
