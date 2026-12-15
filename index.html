@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nexora</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%20fill%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22nx-g%22%20x1%3D%228%22%20y1%3D%228%22%20x2%3D%2292%22%20y2%3D%2292%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20stop-color%3D%22%23c4b5fd%22/%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%237c5cff%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2322d3ee%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg%20stroke%3D%22url%28%23nx-g%29%22%20stroke-width%3D%225.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M50.00%2050.00%20C36.00%2040.00%2038.00%2016.00%2052.00%209.00%20C62.00%2022.00%2060.00%2038.00%2050.00%2050.00%22/%3E%3Cpath%20d%3D%22M50.00%2050.00%20C51.66%2032.88%2073.44%2022.61%2086.51%2031.23%20C80.25%2046.39%2065.39%2052.66%2050.00%2050.00%22/%3E%3Cpath%20d%3D%22M50.00%2050.00%20C65.66%2042.88%2085.44%2056.61%2084.51%2072.23%20C68.25%2074.39%2055.39%2064.66%2050.00%2050.00%22/%3E%3Cpath%20d%3D%22M50.00%2050.00%20C64.00%2060.00%2062.00%2084.00%2048.00%2091.00%20C38.00%2078.00%2040.00%2062.00%2050.00%2050.00%22/%3E%3Cpath%20d%3D%22M50.00%2050.00%20C48.34%2067.12%2026.56%2077.39%2013.49%2068.77%20C19.75%2053.61%2034.61%2047.34%2050.00%2050.00%22/%3E%3Cpath%20d%3D%22M50.00%2050.00%20C34.34%2057.12%2014.56%2043.39%2015.49%2027.77%20C31.75%2025.61%2044.61%2035.34%2050.00%2050.00%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%224.5%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E">
 <meta name="description" content="Nexora - دستیار هوش مصنوعی تیم Open Nexora">
 <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" crossorigin>
 <style>
@@ -12,10 +13,10 @@
 html,body{height:100%;background:var(--bg);color:var(--txt);font-family:Vazirmatn,system-ui,sans-serif}
 body{display:flex;flex-direction:column;height:100dvh}
 header{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
-.logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-weight:800;color:#fff}
+.logo{width:36px;height:36px;display:block;flex:none}
 header h1{font-size:17px;font-weight:700}
 header p{font-size:12px;color:var(--mut)}
-#new{margin-right:auto}
+#new{margin-right:auto;background:none;border:1px solid var(--line);color:var(--mut);border-radius:10px;padding:6px 10px;font:inherit;font-size:12px;cursor:pointer}
 #chat{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
 .m{max-width:88%;padding:11px 14px;border-radius:16px;line-height:1.9;font-size:15px;white-space:pre-wrap;word-wrap:break-word;animation:in .25s ease}
 .u{align-self:flex-start;background:linear-gradient(135deg,var(--acc),#5b3fe0);color:#fff;border-bottom-right-radius:5px}
@@ -26,17 +27,23 @@ header p{font-size:12px;color:var(--mut)}
 @keyframes d{50%{opacity:.2;transform:translateY(-3px)}}
 @keyframes in{from{opacity:0;transform:translateY(6px)}}
 .hello{margin:auto;text-align:center;color:var(--mut);max-width:320px}
-.hello .logo{width:64px;height:64px;font-size:28px;margin:0 auto 12px;border-radius:20px}
+.hello .logo{width:76px;height:76px;margin:0 auto 14px;filter:drop-shadow(0 6px 22px rgba(124,92,255,.35))}
 .hello h2{color:var(--txt);font-size:20px;margin-bottom:6px}
 .hello p{font-size:14px;line-height:1.9}
 #start{margin-top:18px;width:100%;font-weight:700}
 .bar{height:8px;background:var(--line);border-radius:8px;margin-top:14px;overflow:hidden;display:none}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .2s}
 #st{font-size:13px;margin-top:8px;min-height:22px}
-form{display:flex;align-items:flex-end;gap:8px;padding:12px;border-top:1px solid var(--line);padding-bottom:max(12px,env(safe-area-inset-bottom))}
-textarea{flex:1;resize:none;max-height:140px;min-height:46px;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:14px;padding:11px 12px;font:inherit;font-size:15px;outline:none}
-textarea:focus{border-color:var(--acc)}
-textarea:disabled{opacity:.5}
+form{padding:10px 12px 12px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+.box{max-width:760px;margin:0 auto;background:#15171c;border:1px solid #2a2d35;border-radius:24px;padding:12px 12px 10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:border-color .2s}
+.box:focus-within{border-color:#3b3f4a}
+textarea{display:block;width:100%;resize:none;max-height:160px;min-height:28px;background:none;border:0;color:var(--txt);padding:4px 6px;font:inherit;font-size:15px;line-height:1.7;outline:none}
+textarea::placeholder{color:#6b7180}
+textarea:disabled{opacity:.6}
+.row{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.tag{font-size:12px;color:#7d8494;border:1px solid #2a2d35;border-radius:999px;padding:5px 11px}
+#s.lm-btn{width:40px;height:40px;min-width:40px}
+#s.lm-btn:disabled{opacity:.7;filter:none}
 #s svg{transform:scaleX(-1)}
 
 /* ===== Liquid Metal Button ===== */
@@ -194,11 +201,11 @@ textarea:disabled{opacity:.5}
 </style>
 </head>
 <body>
-<header><div class="logo">N</div><div><h1>Nexora</h1><p>ساخت تیم Open Nexora</p></div><button id="new" class="lm-btn lm-small" type="button">گفتگوی جدید</button></header>
-<div id="chat"><div class="hello" id="hello"><div class="logo">N</div><h2>سلام! من Nexora هستم</h2>
+<header><svg class="logo" viewBox="0 0 100 100" fill="none" aria-hidden="true"><defs><linearGradient id="g1" x1="8" y1="8" x2="92" y2="92" gradientUnits="userSpaceOnUse"><stop stop-color="#c4b5fd"/><stop offset=".45" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><g stroke="url(#g1)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M50.00 50.00 C36.00 40.00 38.00 16.00 52.00 9.00 C62.00 22.00 60.00 38.00 50.00 50.00"/><path d="M50.00 50.00 C51.66 32.88 73.44 22.61 86.51 31.23 C80.25 46.39 65.39 52.66 50.00 50.00"/><path d="M50.00 50.00 C65.66 42.88 85.44 56.61 84.51 72.23 C68.25 74.39 55.39 64.66 50.00 50.00"/><path d="M50.00 50.00 C64.00 60.00 62.00 84.00 48.00 91.00 C38.00 78.00 40.00 62.00 50.00 50.00"/><path d="M50.00 50.00 C48.34 67.12 26.56 77.39 13.49 68.77 C19.75 53.61 34.61 47.34 50.00 50.00"/><path d="M50.00 50.00 C34.34 57.12 14.56 43.39 15.49 27.77 C31.75 25.61 44.61 35.34 50.00 50.00"/></g><circle cx="50" cy="50" r="4.5" fill="#fff"/></svg><div><h1>Nexora</h1><p>ساخت تیم Open Nexora</p></div><button id="new" type="button">گفتگوی جدید</button></header>
+<div id="chat"><div class="hello" id="hello"><svg class="logo" viewBox="0 0 100 100" fill="none" aria-hidden="true"><defs><linearGradient id="g2" x1="8" y1="8" x2="92" y2="92" gradientUnits="userSpaceOnUse"><stop stop-color="#c4b5fd"/><stop offset=".45" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><g stroke="url(#g2)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M50.00 50.00 C36.00 40.00 38.00 16.00 52.00 9.00 C62.00 22.00 60.00 38.00 50.00 50.00"/><path d="M50.00 50.00 C51.66 32.88 73.44 22.61 86.51 31.23 C80.25 46.39 65.39 52.66 50.00 50.00"/><path d="M50.00 50.00 C65.66 42.88 85.44 56.61 84.51 72.23 C68.25 74.39 55.39 64.66 50.00 50.00"/><path d="M50.00 50.00 C64.00 60.00 62.00 84.00 48.00 91.00 C38.00 78.00 40.00 62.00 50.00 50.00"/><path d="M50.00 50.00 C48.34 67.12 26.56 77.39 13.49 68.77 C19.75 53.61 34.61 47.34 50.00 50.00"/><path d="M50.00 50.00 C34.34 57.12 14.56 43.39 15.49 27.77 C31.75 25.61 44.61 35.34 50.00 50.00"/></g><circle cx="50" cy="50" r="4.5" fill="#fff"/></svg><h2>سلام! من Nexora هستم</h2>
 <p>من مستقیم روی دستگاه خودت اجرا می‌شم. بار اول باید حدود ۱ گیگ دانلود بشم (بهتره با وای‌فای)، دفعه‌های بعد سریع باز می‌شم.</p>
 <button id="start" class="lm-btn" type="button">روشن کردن Nexora</button><div class="bar" id="bar"><i id="fill"></i></div><div id="st"></div></div></div>
-<form id="f"><textarea id="t" rows="1" placeholder="اول Nexora رو روشن کن…" disabled></textarea><button class="s lm-btn lm-icon" id="s" aria-label="ارسال" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg></button></form>
+<form id="f"><div class="box"><textarea id="t" rows="1" placeholder="اول Nexora رو روشن کن…" disabled></textarea><div class="row"><span class="tag">Nexora 1.5B</span><button class="s lm-btn lm-icon" id="s" aria-label="ارسال" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg></button></div></div></form>
 
 <!-- ===== Liquid Metal Button script ===== -->
 <script type="module">
@@ -394,7 +401,7 @@ const SYS = "تو Nexora هستی، یک دستیار هوش مصنوعی که �
 const $ = id => document.getElementById(id);
 const chat = $('chat'), t = $('t'), s = $('s'), st = $('st');
 const label = (el, txt) => window.LiquidMetalButton ? LiquidMetalButton.setLabel(el, txt) : (el.textContent = txt);
-const HELLO = '<div class="hello" id="hello"><div class="logo">N</div><h2>آماده‌ام!</h2><p>هر سؤالی داری بپرس</p></div>';
+const HELLO = '<div class="hello" id="hello"><svg class="logo" viewBox="0 0 100 100" fill="none" aria-hidden="true"><defs><linearGradient id="g3" x1="8" y1="8" x2="92" y2="92" gradientUnits="userSpaceOnUse"><stop stop-color="#c4b5fd"/><stop offset=".45" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><g stroke="url(#g3)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M50.00 50.00 C36.00 40.00 38.00 16.00 52.00 9.00 C62.00 22.00 60.00 38.00 50.00 50.00"/><path d="M50.00 50.00 C51.66 32.88 73.44 22.61 86.51 31.23 C80.25 46.39 65.39 52.66 50.00 50.00"/><path d="M50.00 50.00 C65.66 42.88 85.44 56.61 84.51 72.23 C68.25 74.39 55.39 64.66 50.00 50.00"/><path d="M50.00 50.00 C64.00 60.00 62.00 84.00 48.00 91.00 C38.00 78.00 40.00 62.00 50.00 50.00"/><path d="M50.00 50.00 C48.34 67.12 26.56 77.39 13.49 68.77 C19.75 53.61 34.61 47.34 50.00 50.00"/><path d="M50.00 50.00 C34.34 57.12 14.56 43.39 15.49 27.77 C31.75 25.61 44.61 35.34 50.00 50.00"/></g><circle cx="50" cy="50" r="4.5" fill="#fff"/></svg><h2>آماده‌ام!</h2><p>هر سؤالی داری بپرس</p></div>';
 let ai = null, hist = [], busy = false;
 const esc = x => x.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const fmt = x => esc(x).replace(/```\w*\n?([\s\S]*?)(```|$)/g, '<pre><code>$1</code></pre>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
@@ -440,4 +447,4 @@ async function send() {
 }
 </script>
 </body>
-                                                                                                                      </html>
+   </html>
