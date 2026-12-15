@@ -12,16 +12,18 @@
 :root{--bg:#0b0d12;--card:#141823;--line:#232a3a;--acc:#7c5cff;--acc2:#22d3ee;--txt:#e8ebf2;--mut:#8a93a8}
 html,body{height:100%;background:var(--bg);color:var(--txt);font-family:Vazirmatn,system-ui,sans-serif}
 body{display:flex;flex-direction:column;height:100dvh}
-header{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
-.logo{width:36px;height:36px;display:block;flex:none}
-header h1{font-size:17px;font-weight:700}
-header p{font-size:12px;color:var(--mut)}
-#new{margin-right:auto;background:none;border:1px solid var(--line);color:var(--mut);border-radius:10px;padding:6px 10px;font:inherit;font-size:12px;cursor:pointer}
+header{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;min-height:64px}
+.logo{width:34px;height:34px;display:block;flex:none}
+#title{flex:1;min-width:0;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tools{display:flex;gap:8px;flex:none}
 #chat{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
 .m{max-width:88%;padding:11px 14px;border-radius:16px;line-height:1.9;font-size:15px;white-space:pre-wrap;word-wrap:break-word;animation:in .25s ease}
 .u{align-self:flex-start;background:linear-gradient(135deg,var(--acc),#5b3fe0);color:#fff;border-bottom-right-radius:5px}
 .b{align-self:flex-end;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:5px}
 .b pre{direction:ltr;text-align:left;background:#0a0c11;border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0;overflow-x:auto;font-size:13px;white-space:pre}
+.u .media{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.u .media img,.u .media video{width:120px;height:120px;object-fit:cover;border-radius:10px;display:block;background:#0006}
+.u .media .fn{font-size:12px;background:#0003;border-radius:8px;padding:4px 8px}
 .dots span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--mut);animation:d 1s infinite}
 .dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
 @keyframes d{50%{opacity:.2;transform:translateY(-3px)}}
@@ -34,363 +36,129 @@ header p{font-size:12px;color:var(--mut)}
 .bar{height:8px;background:var(--line);border-radius:8px;margin-top:14px;overflow:hidden;display:none}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .2s}
 #st{font-size:13px;margin-top:8px;min-height:22px}
+
+/* composer */
 form{padding:10px 12px 12px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
-.box{max-width:760px;margin:0 auto;background:#15171c;border:1px solid #2a2d35;border-radius:24px;padding:12px 12px 10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:border-color .2s}
+.box{max-width:760px;margin:0 auto;background:#15171c;border:1px solid #2a2d35;border-radius:24px;padding:12px 12px 10px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:border-color .2s}
 .box:focus-within{border-color:#3b3f4a}
 textarea{display:block;width:100%;resize:none;max-height:160px;min-height:28px;background:none;border:0;color:var(--txt);padding:4px 6px;font:inherit;font-size:15px;line-height:1.7;outline:none}
 textarea::placeholder{color:#6b7180}
 textarea:disabled{opacity:.6}
 .row{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
-.tag{font-size:12px;color:#7d8494;border:1px solid #2a2d35;border-radius:999px;padding:5px 11px}
-#s.lm-btn{width:40px;height:40px;min-width:40px}
-#s.lm-btn:disabled{opacity:.7;filter:none}
-#s svg{transform:scaleX(-1)}
+#files{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+#files:empty{display:none}
+.chip{position:relative;width:58px;height:58px;border-radius:12px;overflow:hidden;background:#22252c;border:1px solid #2f333c;display:grid;place-items:center;font-size:10px;color:var(--mut);text-align:center}
+.chip img,.chip video{width:100%;height:100%;object-fit:cover;display:block}
+.chip button{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;border:0;background:#000b;color:#fff;font-size:13px;line-height:20px;cursor:pointer}
+#s.lm-btn,#clip.lm-btn{width:40px;height:40px;min-width:40px}
 
-/* ===== Liquid Metal Button ===== */
-/* Liquid Metal Button: plain CSS version (no React, no Tailwind)
-   Usage: <button class="lm-btn">Get Started</button>
-          <button class="lm-btn lm-icon" aria-label="Send">…svg…</button>
-          <a class="lm-btn" href="#">Link</a>                              */
+/* drawer (chat history) */
+#shade{position:fixed;inset:0;background:#0009;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+#drawer{position:fixed;top:0;bottom:0;right:0;width:min(300px,84vw);background:#11141b;border-left:1px solid var(--line);transform:translateX(100%);transition:transform .25s ease;z-index:21;display:flex;flex-direction:column}
+body.open #shade{opacity:1;pointer-events:auto}
+body.open #drawer{transform:none}
+#drawer h3{font-size:15px;padding:18px 16px 10px}
+#list{flex:1;overflow-y:auto;padding:0 8px 16px}
+#list button{display:block;width:100%;text-align:right;background:none;border:0;color:var(--txt);font:inherit;font-size:14px;padding:10px;border-radius:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+#list button:hover,#list button.on{background:#1c2130}
+#list .empty{color:var(--mut);font-size:13px;padding:10px}
+#toast{position:fixed;bottom:110px;left:50%;transform:translateX(-50%);background:#22262f;color:var(--txt);font-size:13px;padding:8px 14px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30}
+#toast.show{opacity:1}
 
-.lm-btn {
-  --lm-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --lm-shadow-idle: 0 0 0 1px rgba(0,0,0,.3), 0 36px 14px rgba(0,0,0,.02), 0 20px 12px rgba(0,0,0,.08), 0 9px 9px rgba(0,0,0,.12), 0 2px 5px rgba(0,0,0,.15);
-  --lm-shadow-hover: 0 0 0 1px rgba(0,0,0,.4), 0 12px 6px rgba(0,0,0,.05), 0 8px 5px rgba(0,0,0,.1), 0 4px 4px rgba(0,0,0,.15), 0 1px 2px rgba(0,0,0,.2);
-  --lm-shadow-pressed: 0 0 0 1px rgba(0,0,0,.5), 0 1px 2px rgba(0,0,0,.3);
-
-  position: relative;
-  isolation: isolate;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  height: 46px;
-  min-width: 142px;
-  padding: 0 26px;
-  margin: 0;
-  border: 0;
-  border-radius: 100px;
-  background: transparent;
-  color: #a3a3a3;
-  font: inherit;
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 1;
-  text-decoration: none;
-  cursor: pointer;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
-  vertical-align: middle;
-  box-shadow: var(--lm-shadow-idle);
-  transform: translateY(0) scale(1);
-  transition: transform .8s var(--lm-ease), box-shadow .15s cubic-bezier(.4,0,.2,1);
+/* ===== Liquid Metal Button (full chrome ring) ===== */
+@property --lm-a{syntax:'<angle>';inherits:false;initial-value:0deg}
+.lm-btn{
+  --lm-ease:cubic-bezier(.34,1.56,.64,1);
+  position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;
+  height:46px;min-width:142px;padding:0 26px;margin:0;border:0;border-radius:100px;background:transparent;
+  color:#d2d5dc;font:inherit;font-size:14px;line-height:1;text-decoration:none;cursor:pointer;
+  user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  box-shadow:0 0 0 1px rgba(0,0,0,.3),0 9px 9px rgba(0,0,0,.12),0 2px 5px rgba(0,0,0,.15);
+  transition:transform .8s var(--lm-ease),box-shadow .15s ease;
 }
-.lm-btn.lm-icon { width: 46px; min-width: 46px; padding: 0; }
-.lm-btn.lm-hover { box-shadow: var(--lm-shadow-hover); }
-.lm-btn.lm-pressed {
-  transform: translateY(1px) scale(.98);
-  box-shadow: var(--lm-shadow-pressed);
-  transition: transform .15s ease, box-shadow .15s cubic-bezier(.4,0,.2,1);
-}
-.lm-btn:focus { outline: none; }
-.lm-btn:focus-visible { outline: 2px solid #d4d7dd; outline-offset: 3px; }
-
-/* Layer 1: liquid metal ring (WebGL canvas, or CSS fallback) */
-.lm-btn .lm-shader {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  border-radius: inherit;
-  overflow: hidden;
-  pointer-events: none;
-  background: linear-gradient(115deg, #3d4046 0%, #e9ebee 18%, #6f737a 34%, #ffffff 50%, #5d6168 66%, #d9dce1 82%, #3d4046 100%);
-  background-size: 300% 100%;
-  animation: lm-sheen 6s linear infinite;
-}
-.lm-btn .lm-shader.lm-live { animation: none; background: #1a1a1a; }
-.lm-btn .lm-shader canvas {
-  position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  display: block !important;
-  border-radius: inherit;
-}
-
-/* Layer 2: dark body */
-.lm-btn .lm-body {
-  position: absolute;
-  inset: 2px;
-  z-index: 1;
-  border-radius: inherit;
-  background: linear-gradient(180deg, #202020 0%, #000 100%);
-  pointer-events: none;
-  transition: box-shadow .15s cubic-bezier(.4,0,.2,1);
-}
-.lm-btn.lm-pressed .lm-body {
-  box-shadow: inset 0 2px 4px rgba(0,0,0,.4), inset 0 1px 2px rgba(0,0,0,.3);
-}
-
-/* Layer 3: text / icon */
-.lm-btn .lm-label {
-  position: relative;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  white-space: nowrap;
-  pointer-events: none;
-  text-shadow: 0 1px 2px rgba(0,0,0,.5);
-}
-.lm-btn .lm-label svg {
-  width: 16px;
-  height: 16px;
-  flex: none;
-  filter: drop-shadow(0 1px 2px rgba(0,0,0,.5));
-}
-
-/* Layer 4: click ripples */
-.lm-btn .lm-ripples {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  border-radius: inherit;
-  overflow: hidden;
-  pointer-events: none;
-}
-.lm-btn .lm-ripple {
-  position: absolute;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255,255,255,.4) 0%, rgba(255,255,255,0) 70%);
-  transform: translate(-50%, -50%) scale(0);
-  animation: lm-ripple .6s ease-out forwards;
-}
-
-/* Disabled */
-.lm-btn:disabled, .lm-btn[aria-disabled="true"] {
-  cursor: not-allowed;
-  opacity: .45;
-  filter: grayscale(1);
-}
-.lm-btn:disabled .lm-shader, .lm-btn[aria-disabled="true"] .lm-shader { animation: none; }
-
-@keyframes lm-ripple {
-  0%   { transform: translate(-50%, -50%) scale(0); opacity: .6; }
-  100% { transform: translate(-50%, -50%) scale(4); opacity: 0; }
-}
-@keyframes lm-sheen {
-  0%   { background-position: 0% 50%; }
-  100% { background-position: 300% 50%; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .lm-btn, .lm-btn.lm-pressed { transition: none; }
-  .lm-btn .lm-shader { animation: none; }
-  .lm-btn .lm-ripple { display: none; }
-}
-
-/* Nexora tweaks */
-.lm-btn{color:#c9cdd6}
-.lm-btn.lm-small{height:36px;min-width:0;padding:0 16px;font-size:12px}
-.lm-btn:disabled{opacity:.5}
+.lm-btn.lm-icon{width:40px;height:40px;min-width:40px;padding:0}
+.lm-btn.lm-pressed{transform:translateY(1px) scale(.97);transition:transform .15s ease}
+.lm-btn:focus{outline:none}
+.lm-btn:focus-visible{outline:2px solid #d4d7dd;outline-offset:3px}
+.lm-btn .lm-shader{position:absolute;inset:0;z-index:0;border-radius:inherit;overflow:hidden;pointer-events:none;
+  background:conic-gradient(from var(--lm-a),#4a4e55,#f5f7fa 7%,#80848b 16%,#dfe2e6 27%,#3c4046 38%,#ffffff 49%,#868a91 58%,#e8eaee 69%,#44484e 80%,#cfd2d7 90%,#4a4e55);
+  animation:lm-spin 5s linear infinite}
+.lm-btn.lm-hover .lm-shader{animation-duration:2.5s}
+.lm-btn.lm-fast .lm-shader{animation-duration:.9s}
+.lm-btn .lm-body{position:absolute;inset:2px;z-index:1;border-radius:inherit;background:linear-gradient(180deg,#202020 0%,#000 100%);pointer-events:none}
+.lm-btn.lm-pressed .lm-body{box-shadow:inset 0 2px 4px rgba(0,0,0,.45)}
+.lm-btn .lm-label{position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.lm-btn .lm-label svg{width:18px;height:18px;flex:none}
+.lm-btn .lm-ripples{position:absolute;inset:0;z-index:3;border-radius:inherit;overflow:hidden;pointer-events:none}
+.lm-btn .lm-ripple{position:absolute;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.4) 0%,rgba(255,255,255,0) 70%);transform:translate(-50%,-50%) scale(0);animation:lm-ripple .6s ease-out forwards}
+.lm-btn:disabled{cursor:not-allowed}
+.lm-btn:disabled .lm-label{opacity:.45}
+.lm-btn:disabled .lm-shader{animation-play-state:paused;filter:brightness(.8)}
+@keyframes lm-spin{to{--lm-a:360deg}}
+@keyframes lm-ripple{0%{transform:translate(-50%,-50%) scale(0);opacity:.6}100%{transform:translate(-50%,-50%) scale(4);opacity:0}}
+@media (prefers-reduced-motion:reduce){.lm-btn{transition:none}.lm-btn .lm-shader{animation:none}.lm-btn .lm-ripple{display:none}}
 </style>
 </head>
 <body>
-<header><svg class="logo" viewBox="0 0 100 100" fill="none" aria-hidden="true"><defs><linearGradient id="g1" x1="8" y1="8" x2="92" y2="92" gradientUnits="userSpaceOnUse"><stop stop-color="#c4b5fd"/><stop offset=".45" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><g stroke="url(#g1)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M50.00 50.00 C36.00 40.00 38.00 16.00 52.00 9.00 C62.00 22.00 60.00 38.00 50.00 50.00"/><path d="M50.00 50.00 C51.66 32.88 73.44 22.61 86.51 31.23 C80.25 46.39 65.39 52.66 50.00 50.00"/><path d="M50.00 50.00 C65.66 42.88 85.44 56.61 84.51 72.23 C68.25 74.39 55.39 64.66 50.00 50.00"/><path d="M50.00 50.00 C64.00 60.00 62.00 84.00 48.00 91.00 C38.00 78.00 40.00 62.00 50.00 50.00"/><path d="M50.00 50.00 C48.34 67.12 26.56 77.39 13.49 68.77 C19.75 53.61 34.61 47.34 50.00 50.00"/><path d="M50.00 50.00 C34.34 57.12 14.56 43.39 15.49 27.77 C31.75 25.61 44.61 35.34 50.00 50.00"/></g><circle cx="50" cy="50" r="4.5" fill="#fff"/></svg><div><h1>Nexora</h1><p>ساخت تیم Open Nexora</p></div><button id="new" type="button">گفتگوی جدید</button></header>
+<header>
+  <svg class="logo" viewBox="0 0 100 100" fill="none" aria-hidden="true"><defs><linearGradient id="g1" x1="8" y1="8" x2="92" y2="92" gradientUnits="userSpaceOnUse"><stop stop-color="#c4b5fd"/><stop offset=".45" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><g stroke="url(#g1)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M50.00 50.00 C36.00 40.00 38.00 16.00 52.00 9.00 C62.00 22.00 60.00 38.00 50.00 50.00"/><path d="M50.00 50.00 C51.66 32.88 73.44 22.61 86.51 31.23 C80.25 46.39 65.39 52.66 50.00 50.00"/><path d="M50.00 50.00 C65.66 42.88 85.44 56.61 84.51 72.23 C68.25 74.39 55.39 64.66 50.00 50.00"/><path d="M50.00 50.00 C64.00 60.00 62.00 84.00 48.00 91.00 C38.00 78.00 40.00 62.00 50.00 50.00"/><path d="M50.00 50.00 C48.34 67.12 26.56 77.39 13.49 68.77 C19.75 53.61 34.61 47.34 50.00 50.00"/><path d="M50.00 50.00 C34.34 57.12 14.56 43.39 15.49 27.77 C31.75 25.61 44.61 35.34 50.00 50.00"/></g><circle cx="50" cy="50" r="4.5" fill="#fff"/></svg>
+  <div id="title"></div>
+  <div class="tools">
+    <button id="hist" class="lm-btn lm-icon" type="button" aria-label="گفتگوهای قبلی" title="گفتگوهای قبلی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+    <button id="copy" class="lm-btn lm-icon" type="button" aria-label="کپی گفتگو" title="کپی گفتگو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg></button>
+    <button id="new" class="lm-btn lm-icon" type="button" aria-label="گفتگوی جدید" title="گفتگوی جدید"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
+  </div>
+</header>
 <div id="chat"><div class="hello" id="hello"><svg class="logo" viewBox="0 0 100 100" fill="none" aria-hidden="true"><defs><linearGradient id="g2" x1="8" y1="8" x2="92" y2="92" gradientUnits="userSpaceOnUse"><stop stop-color="#c4b5fd"/><stop offset=".45" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><g stroke="url(#g2)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M50.00 50.00 C36.00 40.00 38.00 16.00 52.00 9.00 C62.00 22.00 60.00 38.00 50.00 50.00"/><path d="M50.00 50.00 C51.66 32.88 73.44 22.61 86.51 31.23 C80.25 46.39 65.39 52.66 50.00 50.00"/><path d="M50.00 50.00 C65.66 42.88 85.44 56.61 84.51 72.23 C68.25 74.39 55.39 64.66 50.00 50.00"/><path d="M50.00 50.00 C64.00 60.00 62.00 84.00 48.00 91.00 C38.00 78.00 40.00 62.00 50.00 50.00"/><path d="M50.00 50.00 C48.34 67.12 26.56 77.39 13.49 68.77 C19.75 53.61 34.61 47.34 50.00 50.00"/><path d="M50.00 50.00 C34.34 57.12 14.56 43.39 15.49 27.77 C31.75 25.61 44.61 35.34 50.00 50.00"/></g><circle cx="50" cy="50" r="4.5" fill="#fff"/></svg><h2>سلام! من Nexora هستم</h2>
 <p>من مستقیم روی دستگاه خودت اجرا می‌شم. بار اول باید حدود ۱ گیگ دانلود بشم (بهتره با وای‌فای)، دفعه‌های بعد سریع باز می‌شم.</p>
 <button id="start" class="lm-btn" type="button">روشن کردن Nexora</button><div class="bar" id="bar"><i id="fill"></i></div><div id="st"></div></div></div>
-<form id="f"><div class="box"><textarea id="t" rows="1" placeholder="اول Nexora رو روشن کن…" disabled></textarea><div class="row"><span class="tag">Nexora 1.5B</span><button class="s lm-btn lm-icon" id="s" aria-label="ارسال" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg></button></div></div></form>
+<form id="f"><div class="box">
+  <div id="files"></div>
+  <textarea id="t" rows="1" placeholder="اول Nexora رو روشن کن…" disabled></textarea>
+  <div class="row">
+    <button class="s lm-btn lm-icon" id="s" aria-label="ارسال" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform:scaleX(-1)"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg></button>
+    <button class="lm-btn lm-icon" id="clip" type="button" aria-label="فرستادن عکس یا ویدئو" title="عکس یا ویدئو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
+    <input type="file" id="pick" accept="image/*,video/*" multiple hidden>
+  </div>
+</div></form>
+<div id="shade"></div>
+<aside id="drawer" aria-label="گفتگوهای قبلی"><h3>گفتگوهای قبلی</h3><div id="list"></div></aside>
+<div id="toast"></div>
 
-<!-- ===== Liquid Metal Button script ===== -->
-<script type="module">
-/* Liquid Metal Button (plain JS). Give any <button> the class "lm-btn"; add "lm-icon" for a round icon button. */
-
-const SHADER_URL = "https://esm.sh/@paper-design/shaders@0.0.84";
-const MAX_LIVE_SHADERS = 6; // too many WebGL canvases crash mobile browsers
-const SPEED = { idle: 0.6, hover: 1, click: 2.4 };
-const UNIFORMS = {
-  u_repetition: 4, u_softness: 0.5, u_shiftRed: 0.3, u_shiftBlue: 0.3,
-  u_distortion: 0, u_contour: 0, u_angle: 45, u_scale: 8, u_shape: 1,
-  u_offsetX: 0.1, u_offsetY: -0.1,
-};
-
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const state = new WeakMap();
-let liveCount = 0;
-let libPromise = null;
-
-const hasWebGL = (() => {
-  try {
-    const c = document.createElement("canvas");
-    return !!(c.getContext("webgl2") || c.getContext("webgl"));
-  } catch { return false; }
-})();
-
-function loadLib() {
-  if (!libPromise) libPromise = import(SHADER_URL).catch((err) => {
-    console.warn("[liquid-metal-button] shader failed to load, using CSS look", err);
-    return null;
-  });
-  return libPromise;
-}
-
-const isDisabled = (el) => el.disabled || el.getAttribute("aria-disabled") === "true";
-
-function setSpeed(el, speed) {
-  const s = state.get(el);
-  if (!s || !s.mount) return;
-  s.mount.setSpeed(reduceMotion.matches || isDisabled(el) ? 0 : speed);
-}
-
-async function mountShader(el) {
-  const s = state.get(el);
-  if (!s || s.mount || s.mounting) return;
-  if (!hasWebGL || el.dataset.lmShader === "off" || liveCount >= MAX_LIVE_SHADERS) return;
-  s.mounting = true;
-  liveCount++;
-  const lib = await loadLib();
-  s.mounting = false;
-  if (!lib || !el.isConnected || !state.has(el)) { liveCount--; return; }
-  try {
-    s.mount = new lib.ShaderMount(s.shader, lib.liquidMetalFragmentShader, UNIFORMS, undefined,
-      reduceMotion.matches || isDisabled(el) ? 0 : (s.hover ? SPEED.hover : SPEED.idle));
-    s.shader.classList.add("lm-live");
-  } catch (err) {
-    liveCount--;
-    console.warn("[liquid-metal-button] WebGL error, using CSS look", err);
-  }
-}
-
-const io = "IntersectionObserver" in window
-  ? new IntersectionObserver((entries) => {
-      for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); mountShader(e.target); }
-    }, { rootMargin: "200px" })
-  : null;
-
-function addRipple(el, x, y) {
-  if (reduceMotion.matches) return;
-  const s = state.get(el);
-  const r = document.createElement("span");
-  r.className = "lm-ripple";
-  r.style.left = x + "px";
-  r.style.top = y + "px";
-  s.ripples.appendChild(r);
-  setTimeout(() => r.remove(), 600);
-}
-
-function press(el, on) {
-  el.classList.toggle("lm-pressed", on && !isDisabled(el));
-}
-
-function enhance(el) {
-  if (state.has(el) || !(el instanceof HTMLElement)) return;
-
-  const shader = document.createElement("span");
-  shader.className = "lm-shader";
-  const body = document.createElement("span");
-  body.className = "lm-body";
-  const label = document.createElement("span");
-  label.className = "lm-label";
-  while (el.firstChild) label.appendChild(el.firstChild); // keeps your text, icons and their events
-  const ripples = document.createElement("span");
-  ripples.className = "lm-ripples";
-  el.append(shader, body, label, ripples);
-
-  if (el.classList.contains("lm-icon") && !el.hasAttribute("aria-label")) {
-    console.warn("[liquid-metal-button] icon button needs an aria-label", el);
-  }
-
-  const s = { shader, ripples, mount: null, hover: false, timer: null };
-  state.set(el, s);
-
-  el.addEventListener("pointerenter", (e) => {
-    if (e.pointerType !== "mouse") return;
-    s.hover = true;
-    el.classList.add("lm-hover");
-    setSpeed(el, SPEED.hover);
-  });
-  el.addEventListener("pointerleave", () => {
-    s.hover = false;
-    el.classList.remove("lm-hover");
-    press(el, false);
-    setSpeed(el, SPEED.idle);
-  });
-  el.addEventListener("pointerdown", () => press(el, true));
-  el.addEventListener("pointerup", () => press(el, false));
-  el.addEventListener("pointercancel", () => press(el, false));
-  el.addEventListener("keydown", (e) => { if (e.key === " " || e.key === "Enter") press(el, true); });
-  el.addEventListener("keyup", () => press(el, false));
-  el.addEventListener("blur", () => press(el, false));
-
-  el.addEventListener("click", (e) => {
-    if (isDisabled(el)) return;
-    const rect = el.getBoundingClientRect();
-    const fromPointer = e.detail > 0 && e.clientX !== 0;
-    addRipple(el,
-      fromPointer ? e.clientX - rect.left : rect.width / 2,
-      fromPointer ? e.clientY - rect.top : rect.height / 2);
-    setSpeed(el, SPEED.click);
-    clearTimeout(s.timer);
-    s.timer = setTimeout(() => setSpeed(el, s.hover ? SPEED.hover : SPEED.idle), 300);
-  });
-
-  if (io) io.observe(el); else mountShader(el);
-}
-
-function destroy(el) {
-  const s = state.get(el);
-  if (!s) return;
-  if (io) io.unobserve(el);
-  if (s.mount) { s.mount.dispose(); liveCount--; }
-  clearTimeout(s.timer);
-  state.delete(el);
-}
-
-function enhanceAll(root = document) {
-  if (root instanceof HTMLElement && root.matches(".lm-btn")) enhance(root);
-  root.querySelectorAll?.(".lm-btn").forEach(enhance);
-}
-
-// Watch for buttons added or removed later (menus, modals, content loaded by JS)
-new MutationObserver((list) => {
-  for (const m of list) {
-    if (m.type === "childList") {
-    m.addedNodes.forEach((n) => n.nodeType === 1 && enhanceAll(n));
-    m.removedNodes.forEach((n) => {
-      if (n.nodeType !== 1 || n.isConnected) return;
-      if (n.matches(".lm-btn")) destroy(n);
-      n.querySelectorAll(".lm-btn").forEach(destroy);
+<script>
+/* Liquid Metal Button: full chrome ring, press, ripple */
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  function enhance(el){
+    if (el._lm) return; el._lm = true;
+    const mk = c => { const s = document.createElement("span"); s.className = c; return s; };
+    const shader = mk("lm-shader"), body = mk("lm-body"), label = mk("lm-label"), ripples = mk("lm-ripples");
+    while (el.firstChild) label.appendChild(el.firstChild);
+    el.append(shader, body, label, ripples);
+    const press = on => el.classList.toggle("lm-pressed", on && !el.disabled);
+    el.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") el.classList.add("lm-hover"); });
+    el.addEventListener("pointerleave", () => { el.classList.remove("lm-hover"); press(false); });
+    el.addEventListener("pointerdown", () => press(true));
+    ["pointerup","pointercancel","blur","keyup"].forEach(ev => el.addEventListener(ev, () => press(false)));
+    el.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") press(true); });
+    el.addEventListener("click", e => {
+      if (el.disabled) return;
+      const r = el.getBoundingClientRect(), p = e.detail > 0 && e.clientX !== 0;
+      if (!reduce.matches) {
+        const d = mk("lm-ripple");
+        d.style.left = (p ? e.clientX - r.left : r.width / 2) + "px";
+        d.style.top = (p ? e.clientY - r.top : r.height / 2) + "px";
+        ripples.appendChild(d); setTimeout(() => d.remove(), 600);
+      }
+      el.classList.add("lm-fast"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("lm-fast"), 400);
     });
-    }
-    if (m.type === "attributes" && state.has(m.target)) {
-      const s = state.get(m.target);
-      if (isDisabled(m.target)) press(m.target, false);
-      setSpeed(m.target, s.hover ? SPEED.hover : SPEED.idle);
-    }
   }
-}).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["disabled", "aria-disabled"] });
-
-reduceMotion.addEventListener?.("change", () => {
-  document.querySelectorAll(".lm-btn").forEach((el) => setSpeed(el, SPEED.idle));
-});
-
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", () => enhanceAll());
-} else {
-  enhanceAll();
-}
-
-function setLabel(el, text) {
-  (el.querySelector(":scope > .lm-label") || el).textContent = text;
-}
-
-window.LiquidMetalButton = { enhance, enhanceAll, destroy, setLabel };
+  const all = (root = document) => root.querySelectorAll(".lm-btn").forEach(enhance);
+  all();
+  new MutationObserver(l => l.forEach(m => m.addedNodes.forEach(n => n.nodeType === 1 && (n.matches(".lm-btn") ? enhance(n) : all(n)))))
+    .observe(document.body, { childList: true, subtree: true });
+  window.LiquidMetalButton = { enhance, setLabel: (el, txt) => ((el.querySelector(":scope > .lm-label") || el).textContent = txt) };
+})();
 </script>
 
 <script type="module">
@@ -402,10 +170,72 @@ const $ = id => document.getElementById(id);
 const chat = $('chat'), t = $('t'), s = $('s'), st = $('st');
 const label = (el, txt) => window.LiquidMetalButton ? LiquidMetalButton.setLabel(el, txt) : (el.textContent = txt);
 const HELLO = '<div class="hello" id="hello"><svg class="logo" viewBox="0 0 100 100" fill="none" aria-hidden="true"><defs><linearGradient id="g3" x1="8" y1="8" x2="92" y2="92" gradientUnits="userSpaceOnUse"><stop stop-color="#c4b5fd"/><stop offset=".45" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><g stroke="url(#g3)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M50.00 50.00 C36.00 40.00 38.00 16.00 52.00 9.00 C62.00 22.00 60.00 38.00 50.00 50.00"/><path d="M50.00 50.00 C51.66 32.88 73.44 22.61 86.51 31.23 C80.25 46.39 65.39 52.66 50.00 50.00"/><path d="M50.00 50.00 C65.66 42.88 85.44 56.61 84.51 72.23 C68.25 74.39 55.39 64.66 50.00 50.00"/><path d="M50.00 50.00 C64.00 60.00 62.00 84.00 48.00 91.00 C38.00 78.00 40.00 62.00 50.00 50.00"/><path d="M50.00 50.00 C48.34 67.12 26.56 77.39 13.49 68.77 C19.75 53.61 34.61 47.34 50.00 50.00"/><path d="M50.00 50.00 C34.34 57.12 14.56 43.39 15.49 27.77 C31.75 25.61 44.61 35.34 50.00 50.00"/></g><circle cx="50" cy="50" r="4.5" fill="#fff"/></svg><h2>آماده‌ام!</h2><p>هر سؤالی داری بپرس</p></div>';
-let ai = null, hist = [], busy = false;
-const esc = x => x.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+let ai = null, hist = [], busy = false, files = [], cur = null;
+const esc = x => x.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt = x => esc(x).replace(/```\w*\n?([\s\S]*?)(```|$)/g, '<pre><code>$1</code></pre>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 function add(cls, html) { $('hello')?.remove(); const d = document.createElement('div'); d.className = 'm ' + cls; d.innerHTML = html; chat.appendChild(d); chat.scrollTop = chat.scrollHeight; return d; }
+function toast(msg) { const el = $('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 1800); }
+
+/* chat title: empty until the first message, then made from it */
+const setTitle = x => { $('title').textContent = x || ''; document.title = x ? x + ' · Nexora' : 'Nexora'; };
+const makeTitle = q => { const w = q.replace(/\s+/g, ' ').trim().split(' ').slice(0, 6).join(' '); return w.length > 40 ? w.slice(0, 40) + '…' : w; };
+
+/* saved chats (kept on this device only) */
+const KEY = 'nexora-chats';
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
+function save() {
+  if (!cur || !hist.length) return;
+  const all = load().filter(c => c.id !== cur.id);
+  all.unshift({ id: cur.id, title: cur.title, msgs: hist });
+  try { localStorage.setItem(KEY, JSON.stringify(all.slice(0, 50))); } catch {}
+}
+function renderList() {
+  const all = load(), list = $('list');
+  list.innerHTML = all.length ? '' : '<div class="empty">هنوز گفتگویی نداری</div>';
+  all.forEach(c => {
+    const b = document.createElement('button'); b.textContent = c.title || 'گفتگو';
+    if (cur && c.id === cur.id) b.className = 'on';
+    b.onclick = () => openChat(c); list.appendChild(b);
+  });
+}
+function openChat(c) {
+  if (busy) return;
+  cur = { id: c.id, title: c.title }; hist = c.msgs.slice(); setTitle(c.title);
+  chat.innerHTML = '';
+  hist.forEach(m => add(m.role === 'user' ? 'u' : 'b', m.role === 'user' ? esc(m.content) : fmt(m.content)));
+  document.body.classList.remove('open');
+}
+$('hist').onclick = () => { renderList(); document.body.classList.add('open'); };
+$('shade').onclick = () => document.body.classList.remove('open');
+addEventListener('keydown', e => { if (e.key === 'Escape') document.body.classList.remove('open'); });
+
+$('copy').onclick = async () => {
+  if (!hist.length) return toast('هنوز چیزی برای کپی نیست');
+  const txt = hist.map(m => (m.role === 'user' ? 'من: ' : 'Nexora: ') + m.content).join('\n\n');
+  try { await navigator.clipboard.writeText(txt); toast('گفتگو کپی شد'); } catch { toast('کپی نشد'); }
+};
+
+/* photo / video attachments */
+$('clip').onclick = () => $('pick').click();
+$('pick').onchange = () => {
+  for (const f of $('pick').files) {
+    if (files.length >= 4) { toast('حداکثر ۴ فایل'); break; }
+    files.push({ file: f, url: URL.createObjectURL(f) });
+  }
+  $('pick').value = ''; drawFiles();
+};
+function drawFiles() {
+  const box = $('files'); box.innerHTML = '';
+  files.forEach((x, k) => {
+    const c = document.createElement('div'); c.className = 'chip';
+    c.innerHTML = x.file.type.startsWith('image/') ? `<img src="${x.url}" alt="">`
+      : x.file.type.startsWith('video/') ? `<video src="${x.url}" muted playsinline></video>` : esc(x.file.name);
+    const del = document.createElement('button'); del.type = 'button'; del.textContent = '×'; del.setAttribute('aria-label', 'حذف فایل');
+    del.onclick = () => { URL.revokeObjectURL(x.url); files.splice(k, 1); drawFiles(); };
+    c.appendChild(del); box.appendChild(c);
+  });
+}
+
 $('start').onclick = async () => {
   $('start').disabled = true; label($('start'), 'در حال آماده‌سازی…'); $('bar').style.display = 'block';
   try {
@@ -418,7 +248,8 @@ $('start').onclick = async () => {
         if (p >= 100) st.textContent = 'در حال بارگذاری در حافظه…';
       }
     });
-    chat.innerHTML = HELLO; t.disabled = false; s.disabled = false; t.placeholder = 'پیامت رو بنویس…'; t.focus();
+    if (!hist.length) chat.innerHTML = HELLO;
+    t.disabled = false; s.disabled = false; t.placeholder = 'پیامت رو بنویس…'; t.focus();
     window.nexoraReady = true;
   } catch (e) {
     console.error(e); st.textContent = '⚠️ ' + (e.message || e) + ' — صفحه رو رفرش کن و دوباره امتحان کن';
@@ -428,11 +259,24 @@ $('start').onclick = async () => {
 t.oninput = () => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; };
 t.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && innerWidth > 700) { e.preventDefault(); send(); } };
 $('f').onsubmit = e => { e.preventDefault(); send(); };
-$('new').onclick = () => { if (busy || !ai) return; hist = []; chat.innerHTML = HELLO; };
+$('new').onclick = () => {
+  if (busy) return;
+  hist = []; cur = null; setTitle(''); files.forEach(x => URL.revokeObjectURL(x.url)); files = []; drawFiles();
+  if (ai) chat.innerHTML = HELLO; else location.reload();
+};
 async function send() {
-  const q = t.value.trim(); if (!q || busy || !ai) return;
+  const q = t.value.trim(); if ((!q && !files.length) || busy || !ai) return;
   busy = true; s.disabled = true; t.value = ''; t.style.height = 'auto';
-  add('u', esc(q)); hist.push({ role: 'user', content: q });
+  if (!cur) { cur = { id: Date.now().toString(36), title: makeTitle(q || files[0].file.name) }; setTitle(cur.title); }
+  const sent = files; files = []; drawFiles();
+  const media = sent.length ? '<div class="media">' + sent.map(x =>
+    x.file.type.startsWith('image/') ? `<img src="${x.url}" alt="">`
+    : x.file.type.startsWith('video/') ? `<video src="${x.url}" controls playsinline></video>`
+    : `<span class="fn">${esc(x.file.name)}</span>`).join('') + '</div>' : '';
+  add('u', media + esc(q));
+  // this model only reads text, so it is told which files were sent
+  const note = sent.length ? `\n[کاربر ${sent.length} فایل فرستاد: ${sent.map(x => x.file.name).join('، ')}. تو فقط متن رو می‌فهمی و محتوای عکس یا ویدئو رو نمی‌بینی؛ اگه لازمه از کاربر بخواه توضیحش بده.]` : '';
+  hist.push({ role: 'user', content: (q || '') + note });
   const b = add('b', '<span class="dots"><span></span><span></span><span></span></span>'); let out = '';
   try {
     await ai.createChatCompletion({
@@ -441,10 +285,10 @@ async function send() {
       onData: ch => { const c = ch?.choices?.[0]?.delta?.content; if (c) { out += c; b.innerHTML = fmt(out); chat.scrollTop = chat.scrollHeight; } }
     });
     if (!out) b.textContent = '…';
-    hist.push({ role: 'assistant', content: out });
+    hist.push({ role: 'assistant', content: out }); save();
   } catch (e) { console.error(e); b.textContent = '⚠️ ' + (e.message || 'خطا'); hist.pop(); }
   busy = false; s.disabled = false; window.lastAnswer = out;
 }
 </script>
 </body>
-   </html>
+     </html>
