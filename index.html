@@ -15,7 +15,7 @@ header{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;align-
 .logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-weight:800;color:#fff}
 header h1{font-size:17px;font-weight:700}
 header p{font-size:12px;color:var(--mut)}
-#new{margin-right:auto;background:none;border:1px solid var(--line);color:var(--mut);border-radius:10px;padding:6px 10px;font:inherit;font-size:12px}
+#new{margin-right:auto}
 #chat{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
 .m{max-width:88%;padding:11px 14px;border-radius:16px;line-height:1.9;font-size:15px;white-space:pre-wrap;word-wrap:break-word;animation:in .25s ease}
 .u{align-self:flex-start;background:linear-gradient(135deg,var(--acc),#5b3fe0);color:#fff;border-bottom-right-radius:5px}
@@ -29,24 +29,363 @@ header p{font-size:12px;color:var(--mut)}
 .hello .logo{width:64px;height:64px;font-size:28px;margin:0 auto 12px;border-radius:20px}
 .hello h2{color:var(--txt);font-size:20px;margin-bottom:6px}
 .hello p{font-size:14px;line-height:1.9}
-#start{margin-top:16px;width:100%;border:none;border-radius:14px;padding:13px;font:inherit;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--acc),var(--acc2))}
+#start{margin-top:18px;width:100%;font-weight:700}
 .bar{height:8px;background:var(--line);border-radius:8px;margin-top:14px;overflow:hidden;display:none}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .2s}
 #st{font-size:13px;margin-top:8px;min-height:22px}
-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);padding-bottom:max(12px,env(safe-area-inset-bottom))}
-textarea{flex:1;resize:none;max-height:140px;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:14px;padding:12px;font:inherit;font-size:15px;outline:none}
+form{display:flex;align-items:flex-end;gap:8px;padding:12px;border-top:1px solid var(--line);padding-bottom:max(12px,env(safe-area-inset-bottom))}
+textarea{flex:1;resize:none;max-height:140px;min-height:46px;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:14px;padding:11px 12px;font:inherit;font-size:15px;outline:none}
 textarea:focus{border-color:var(--acc)}
 textarea:disabled{opacity:.5}
-button.s{width:48px;border:none;border-radius:14px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font-size:20px}
-button.s:disabled{opacity:.4}
+#s svg{transform:scaleX(-1)}
+
+/* ===== Liquid Metal Button ===== */
+/* Liquid Metal Button: plain CSS version (no React, no Tailwind)
+   Usage: <button class="lm-btn">Get Started</button>
+          <button class="lm-btn lm-icon" aria-label="Send">…svg…</button>
+          <a class="lm-btn" href="#">Link</a>                              */
+
+.lm-btn {
+  --lm-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --lm-shadow-idle: 0 0 0 1px rgba(0,0,0,.3), 0 36px 14px rgba(0,0,0,.02), 0 20px 12px rgba(0,0,0,.08), 0 9px 9px rgba(0,0,0,.12), 0 2px 5px rgba(0,0,0,.15);
+  --lm-shadow-hover: 0 0 0 1px rgba(0,0,0,.4), 0 12px 6px rgba(0,0,0,.05), 0 8px 5px rgba(0,0,0,.1), 0 4px 4px rgba(0,0,0,.15), 0 1px 2px rgba(0,0,0,.2);
+  --lm-shadow-pressed: 0 0 0 1px rgba(0,0,0,.5), 0 1px 2px rgba(0,0,0,.3);
+
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 46px;
+  min-width: 142px;
+  padding: 0 26px;
+  margin: 0;
+  border: 0;
+  border-radius: 100px;
+  background: transparent;
+  color: #a3a3a3;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  vertical-align: middle;
+  box-shadow: var(--lm-shadow-idle);
+  transform: translateY(0) scale(1);
+  transition: transform .8s var(--lm-ease), box-shadow .15s cubic-bezier(.4,0,.2,1);
+}
+.lm-btn.lm-icon { width: 46px; min-width: 46px; padding: 0; }
+.lm-btn.lm-hover { box-shadow: var(--lm-shadow-hover); }
+.lm-btn.lm-pressed {
+  transform: translateY(1px) scale(.98);
+  box-shadow: var(--lm-shadow-pressed);
+  transition: transform .15s ease, box-shadow .15s cubic-bezier(.4,0,.2,1);
+}
+.lm-btn:focus { outline: none; }
+.lm-btn:focus-visible { outline: 2px solid #d4d7dd; outline-offset: 3px; }
+
+/* Layer 1: liquid metal ring (WebGL canvas, or CSS fallback) */
+.lm-btn .lm-shader {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(115deg, #3d4046 0%, #e9ebee 18%, #6f737a 34%, #ffffff 50%, #5d6168 66%, #d9dce1 82%, #3d4046 100%);
+  background-size: 300% 100%;
+  animation: lm-sheen 6s linear infinite;
+}
+.lm-btn .lm-shader.lm-live { animation: none; background: #1a1a1a; }
+.lm-btn .lm-shader canvas {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  border-radius: inherit;
+}
+
+/* Layer 2: dark body */
+.lm-btn .lm-body {
+  position: absolute;
+  inset: 2px;
+  z-index: 1;
+  border-radius: inherit;
+  background: linear-gradient(180deg, #202020 0%, #000 100%);
+  pointer-events: none;
+  transition: box-shadow .15s cubic-bezier(.4,0,.2,1);
+}
+.lm-btn.lm-pressed .lm-body {
+  box-shadow: inset 0 2px 4px rgba(0,0,0,.4), inset 0 1px 2px rgba(0,0,0,.3);
+}
+
+/* Layer 3: text / icon */
+.lm-btn .lm-label {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow: 0 1px 2px rgba(0,0,0,.5);
+}
+.lm-btn .lm-label svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,.5));
+}
+
+/* Layer 4: click ripples */
+.lm-btn .lm-ripples {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+.lm-btn .lm-ripple {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.4) 0%, rgba(255,255,255,0) 70%);
+  transform: translate(-50%, -50%) scale(0);
+  animation: lm-ripple .6s ease-out forwards;
+}
+
+/* Disabled */
+.lm-btn:disabled, .lm-btn[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: .45;
+  filter: grayscale(1);
+}
+.lm-btn:disabled .lm-shader, .lm-btn[aria-disabled="true"] .lm-shader { animation: none; }
+
+@keyframes lm-ripple {
+  0%   { transform: translate(-50%, -50%) scale(0); opacity: .6; }
+  100% { transform: translate(-50%, -50%) scale(4); opacity: 0; }
+}
+@keyframes lm-sheen {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lm-btn, .lm-btn.lm-pressed { transition: none; }
+  .lm-btn .lm-shader { animation: none; }
+  .lm-btn .lm-ripple { display: none; }
+}
+
+/* Nexora tweaks */
+.lm-btn{color:#c9cdd6}
+.lm-btn.lm-small{height:36px;min-width:0;padding:0 16px;font-size:12px}
+.lm-btn:disabled{opacity:.5}
 </style>
 </head>
 <body>
-<header><div class="logo">N</div><div><h1>Nexora</h1><p>ساخت تیم Open Nexora</p></div><button id="new">گفتگوی جدید</button></header>
+<header><div class="logo">N</div><div><h1>Nexora</h1><p>ساخت تیم Open Nexora</p></div><button id="new" class="lm-btn lm-small" type="button">گفتگوی جدید</button></header>
 <div id="chat"><div class="hello" id="hello"><div class="logo">N</div><h2>سلام! من Nexora هستم</h2>
 <p>من مستقیم روی دستگاه خودت اجرا می‌شم. بار اول باید حدود ۱ گیگ دانلود بشم (بهتره با وای‌فای)، دفعه‌های بعد سریع باز می‌شم.</p>
-<button id="start">روشن کردن Nexora</button><div class="bar" id="bar"><i id="fill"></i></div><div id="st"></div></div></div>
-<form id="f"><textarea id="t" rows="1" placeholder="اول Nexora رو روشن کن…" disabled></textarea><button class="s" id="s" disabled>➤</button></form>
+<button id="start" class="lm-btn" type="button">روشن کردن Nexora</button><div class="bar" id="bar"><i id="fill"></i></div><div id="st"></div></div></div>
+<form id="f"><textarea id="t" rows="1" placeholder="اول Nexora رو روشن کن…" disabled></textarea><button class="s lm-btn lm-icon" id="s" aria-label="ارسال" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg></button></form>
+
+<!-- ===== Liquid Metal Button script ===== -->
+<script type="module">
+/* Liquid Metal Button (plain JS). Give any <button> the class "lm-btn"; add "lm-icon" for a round icon button. */
+
+const SHADER_URL = "https://esm.sh/@paper-design/shaders@0.0.84";
+const MAX_LIVE_SHADERS = 6; // too many WebGL canvases crash mobile browsers
+const SPEED = { idle: 0.6, hover: 1, click: 2.4 };
+const UNIFORMS = {
+  u_repetition: 4, u_softness: 0.5, u_shiftRed: 0.3, u_shiftBlue: 0.3,
+  u_distortion: 0, u_contour: 0, u_angle: 45, u_scale: 8, u_shape: 1,
+  u_offsetX: 0.1, u_offsetY: -0.1,
+};
+
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const state = new WeakMap();
+let liveCount = 0;
+let libPromise = null;
+
+const hasWebGL = (() => {
+  try {
+    const c = document.createElement("canvas");
+    return !!(c.getContext("webgl2") || c.getContext("webgl"));
+  } catch { return false; }
+})();
+
+function loadLib() {
+  if (!libPromise) libPromise = import(SHADER_URL).catch((err) => {
+    console.warn("[liquid-metal-button] shader failed to load, using CSS look", err);
+    return null;
+  });
+  return libPromise;
+}
+
+const isDisabled = (el) => el.disabled || el.getAttribute("aria-disabled") === "true";
+
+function setSpeed(el, speed) {
+  const s = state.get(el);
+  if (!s || !s.mount) return;
+  s.mount.setSpeed(reduceMotion.matches || isDisabled(el) ? 0 : speed);
+}
+
+async function mountShader(el) {
+  const s = state.get(el);
+  if (!s || s.mount || s.mounting) return;
+  if (!hasWebGL || el.dataset.lmShader === "off" || liveCount >= MAX_LIVE_SHADERS) return;
+  s.mounting = true;
+  liveCount++;
+  const lib = await loadLib();
+  s.mounting = false;
+  if (!lib || !el.isConnected || !state.has(el)) { liveCount--; return; }
+  try {
+    s.mount = new lib.ShaderMount(s.shader, lib.liquidMetalFragmentShader, UNIFORMS, undefined,
+      reduceMotion.matches || isDisabled(el) ? 0 : (s.hover ? SPEED.hover : SPEED.idle));
+    s.shader.classList.add("lm-live");
+  } catch (err) {
+    liveCount--;
+    console.warn("[liquid-metal-button] WebGL error, using CSS look", err);
+  }
+}
+
+const io = "IntersectionObserver" in window
+  ? new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); mountShader(e.target); }
+    }, { rootMargin: "200px" })
+  : null;
+
+function addRipple(el, x, y) {
+  if (reduceMotion.matches) return;
+  const s = state.get(el);
+  const r = document.createElement("span");
+  r.className = "lm-ripple";
+  r.style.left = x + "px";
+  r.style.top = y + "px";
+  s.ripples.appendChild(r);
+  setTimeout(() => r.remove(), 600);
+}
+
+function press(el, on) {
+  el.classList.toggle("lm-pressed", on && !isDisabled(el));
+}
+
+function enhance(el) {
+  if (state.has(el) || !(el instanceof HTMLElement)) return;
+
+  const shader = document.createElement("span");
+  shader.className = "lm-shader";
+  const body = document.createElement("span");
+  body.className = "lm-body";
+  const label = document.createElement("span");
+  label.className = "lm-label";
+  while (el.firstChild) label.appendChild(el.firstChild); // keeps your text, icons and their events
+  const ripples = document.createElement("span");
+  ripples.className = "lm-ripples";
+  el.append(shader, body, label, ripples);
+
+  if (el.classList.contains("lm-icon") && !el.hasAttribute("aria-label")) {
+    console.warn("[liquid-metal-button] icon button needs an aria-label", el);
+  }
+
+  const s = { shader, ripples, mount: null, hover: false, timer: null };
+  state.set(el, s);
+
+  el.addEventListener("pointerenter", (e) => {
+    if (e.pointerType !== "mouse") return;
+    s.hover = true;
+    el.classList.add("lm-hover");
+    setSpeed(el, SPEED.hover);
+  });
+  el.addEventListener("pointerleave", () => {
+    s.hover = false;
+    el.classList.remove("lm-hover");
+    press(el, false);
+    setSpeed(el, SPEED.idle);
+  });
+  el.addEventListener("pointerdown", () => press(el, true));
+  el.addEventListener("pointerup", () => press(el, false));
+  el.addEventListener("pointercancel", () => press(el, false));
+  el.addEventListener("keydown", (e) => { if (e.key === " " || e.key === "Enter") press(el, true); });
+  el.addEventListener("keyup", () => press(el, false));
+  el.addEventListener("blur", () => press(el, false));
+
+  el.addEventListener("click", (e) => {
+    if (isDisabled(el)) return;
+    const rect = el.getBoundingClientRect();
+    const fromPointer = e.detail > 0 && e.clientX !== 0;
+    addRipple(el,
+      fromPointer ? e.clientX - rect.left : rect.width / 2,
+      fromPointer ? e.clientY - rect.top : rect.height / 2);
+    setSpeed(el, SPEED.click);
+    clearTimeout(s.timer);
+    s.timer = setTimeout(() => setSpeed(el, s.hover ? SPEED.hover : SPEED.idle), 300);
+  });
+
+  if (io) io.observe(el); else mountShader(el);
+}
+
+function destroy(el) {
+  const s = state.get(el);
+  if (!s) return;
+  if (io) io.unobserve(el);
+  if (s.mount) { s.mount.dispose(); liveCount--; }
+  clearTimeout(s.timer);
+  state.delete(el);
+}
+
+function enhanceAll(root = document) {
+  if (root instanceof HTMLElement && root.matches(".lm-btn")) enhance(root);
+  root.querySelectorAll?.(".lm-btn").forEach(enhance);
+}
+
+// Watch for buttons added or removed later (menus, modals, content loaded by JS)
+new MutationObserver((list) => {
+  for (const m of list) {
+    if (m.type === "childList") {
+    m.addedNodes.forEach((n) => n.nodeType === 1 && enhanceAll(n));
+    m.removedNodes.forEach((n) => {
+      if (n.nodeType !== 1 || n.isConnected) return;
+      if (n.matches(".lm-btn")) destroy(n);
+      n.querySelectorAll(".lm-btn").forEach(destroy);
+    });
+    }
+    if (m.type === "attributes" && state.has(m.target)) {
+      const s = state.get(m.target);
+      if (isDisabled(m.target)) press(m.target, false);
+      setSpeed(m.target, s.hover ? SPEED.hover : SPEED.idle);
+    }
+  }
+}).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["disabled", "aria-disabled"] });
+
+reduceMotion.addEventListener?.("change", () => {
+  document.querySelectorAll(".lm-btn").forEach((el) => setSpeed(el, SPEED.idle));
+});
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", () => enhanceAll());
+} else {
+  enhanceAll();
+}
+
+function setLabel(el, text) {
+  (el.querySelector(":scope > .lm-label") || el).textContent = text;
+}
+
+window.LiquidMetalButton = { enhance, enhanceAll, destroy, setLabel };
+</script>
+
 <script type="module">
 import { Wllama } from 'https://cdn.jsdelivr.net/npm/@wllama/wllama@4.0.0/esm/index.js';
 const Q = new URLSearchParams(location.search);
@@ -54,13 +393,14 @@ const REPO = Q.get('repo') || 'Amir64657/Nexora-1.5B-GGUF', FILE = Q.get('file')
 const SYS = "تو Nexora هستی، یک دستیار هوش مصنوعی که توسط تیم Open Nexora ساخته شده. هیچ‌وقت نگو Qwen یا ChatGPT یا ساخت شرکت دیگری هستی. به زبان کاربر، دقیق، کوتاه و دوستانه جواب بده.";
 const $ = id => document.getElementById(id);
 const chat = $('chat'), t = $('t'), s = $('s'), st = $('st');
+const label = (el, txt) => window.LiquidMetalButton ? LiquidMetalButton.setLabel(el, txt) : (el.textContent = txt);
 const HELLO = '<div class="hello" id="hello"><div class="logo">N</div><h2>آماده‌ام!</h2><p>هر سؤالی داری بپرس</p></div>';
 let ai = null, hist = [], busy = false;
 const esc = x => x.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const fmt = x => esc(x).replace(/```\w*\n?([\s\S]*?)(```|$)/g, '<pre><code>$1</code></pre>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 function add(cls, html) { $('hello')?.remove(); const d = document.createElement('div'); d.className = 'm ' + cls; d.innerHTML = html; chat.appendChild(d); chat.scrollTop = chat.scrollHeight; return d; }
 $('start').onclick = async () => {
-  $('start').disabled = true; $('start').textContent = 'در حال آماده‌سازی…'; $('bar').style.display = 'block';
+  $('start').disabled = true; label($('start'), 'در حال آماده‌سازی…'); $('bar').style.display = 'block';
   try {
     ai = new Wllama({ default: 'https://cdn.jsdelivr.net/npm/@wllama/wllama@4.0.0/esm/wasm/wllama.wasm' }, { suppressNativeLog: true });
     await ai.loadModelFromHF({ repo: REPO, file: FILE }, {
@@ -75,7 +415,7 @@ $('start').onclick = async () => {
     window.nexoraReady = true;
   } catch (e) {
     console.error(e); st.textContent = '⚠️ ' + (e.message || e) + ' — صفحه رو رفرش کن و دوباره امتحان کن';
-    $('start').disabled = false; $('start').textContent = 'دوباره امتحان کن';
+    $('start').disabled = false; label($('start'), 'دوباره امتحان کن');
   }
 };
 t.oninput = () => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; };
@@ -100,4 +440,4 @@ async function send() {
 }
 </script>
 </body>
-</html>
+                                                                                                                      </html>
