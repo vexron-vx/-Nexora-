@@ -1,371 +1,77 @@
+
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nexora</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22nxg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23e9edf2%22/%3E%3Cstop%20offset%3D%22.3%22%20stop-color%3D%22%238b95a5%22/%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%233b82f6%22/%3E%3Cstop%20offset%3D%22.8%22%20stop-color%3D%22%23ef4444%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c7ccd4%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%22nxh%22%20x1%3D%221%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ef4444%22/%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%23b8c0cc%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232563eb%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M40%20165%20V55%20a20%2020%200%200%201%2036-12%20L124%20120%20V35%22%20fill%3D%22none%22%20stroke%3D%22url%28%23nxg%29%22%20stroke-width%3D%2226%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M160%2035%20V145%20a20%2020%200%200%201%20-36%2012%20L100%20122%22%20fill%3D%22none%22%20stroke%3D%22url%28%23nxh%29%22%20stroke-width%3D%2226%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
-<meta name="description" content="Nexora - دستیار هوش مصنوعی تیم Open Nexora">
-<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" crossorigin>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#0b0d12;--card:#141823;--line:#232a3a;--acc:#7c5cff;--acc2:#22d3ee;--txt:#e8ebf2;--mut:#8a93a8}
-html,body{height:100%;background:var(--bg);color:var(--txt);font-family:Vazirmatn,system-ui,sans-serif}
-body{display:flex;flex-direction:column;height:100dvh}
-header{padding:12px 12px 6px;padding-top:max(12px,env(safe-area-inset-top));display:flex;align-items:center;gap:10px;background:none}
-.mid{flex:1;min-width:0;position:relative}
-#pill{width:100%;height:44px;min-width:0;padding:0 18px}
-#pill .lm-label{width:100%;justify-content:space-between;gap:8px}
-#menu{position:absolute;top:52px;left:0;right:0;z-index:15;background:#161922;border:1px solid #2a2f3b;border-radius:16px;padding:6px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
-#menu button{display:block;width:100%;text-align:right;background:none;border:0;color:var(--txt);font:inherit;font-size:14px;padding:11px 12px;border-radius:10px;cursor:pointer}
-#menu button:hover{background:#1f2430}
-#menu #del{color:#ff8a8a}
-header .lm-btn.lm-icon{width:44px;height:44px;min-width:44px}
-.logo{width:34px;height:34px;display:block;flex:none}
-#title{flex:1;min-width:0;font-size:15px;font-weight:600;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
-#chat{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
-.m{max-width:88%;padding:11px 14px;border-radius:16px;line-height:1.9;font-size:15px;white-space:pre-wrap;word-wrap:break-word;animation:in .25s ease}
-.u{align-self:flex-start;background:linear-gradient(135deg,var(--acc),#5b3fe0);color:#fff;border-bottom-right-radius:5px}
-.b{align-self:flex-end;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:5px}
-.b pre{direction:ltr;text-align:left;background:#0a0c11;border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0;overflow-x:auto;font-size:13px;white-space:pre}
-.u .media{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
-.u .media img,.u .media video{width:120px;height:120px;object-fit:cover;border-radius:10px;display:block;background:#0006}
-.u .media .fn{font-size:12px;background:#0003;border-radius:8px;padding:4px 8px}
-.dots span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--mut);animation:d 1s infinite}
-.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
-@keyframes d{50%{opacity:.2;transform:translateY(-3px)}}
-@keyframes in{from{opacity:0;transform:translateY(6px)}}
-.hello{margin:auto;text-align:center;color:var(--mut);max-width:320px}
-.hello .logo{width:76px;height:76px;margin:0 auto 14px}
-.hello .logo.nx-anim{width:110px;height:110px;margin:0 auto 10px;overflow:visible}
-.nx-anim path[pathLength]{stroke-dasharray:1;stroke-dashoffset:1}
-.nx-ai,.nx-n{transform-box:view-box;transform-origin:100px 100px}
-.nx-ai{animation:nxAiG 7s ease-in-out infinite}
-.nx-ai path{animation:nxAi 7s ease-in-out infinite}
-.nx-ai path:nth-child(2){animation-delay:.25s}.nx-ai path:nth-child(3){animation-delay:.4s}
-.nx-dot{transform-box:fill-box;transform-origin:center;animation:nxDot 7s ease-in-out infinite}
-.nx-dot.d2{animation-delay:.15s}.nx-dot.d3{animation-delay:.3s}
-.nx-n{animation:nxNG 7s ease-in-out infinite,nxGlow 7s ease-in-out infinite}
-.nx-n path{animation:nxN 7s cubic-bezier(.6,0,.3,1) infinite}
-.nx-n path:nth-child(2){animation-delay:.2s}
-.nx-shine{animation:nxShine 7s ease-in-out infinite}
-.nx-star{transform-box:fill-box;transform-origin:center;transform:scale(0);animation:nxStar 7s ease-out infinite}
-.nx-star.s2{animation-delay:.25s}
-@keyframes nxAi{0%{stroke-dashoffset:1}20%,100%{stroke-dashoffset:0}}
-@keyframes nxAiG{0%,34%{opacity:1;transform:scale(1);filter:none}38%{opacity:1;transform:scale(1.06);filter:drop-shadow(0 0 10px #3b82f6)}46%,100%{opacity:0;transform:scale(.4) rotate(-20deg)}}
-@keyframes nxDot{0%,14%{transform:scale(0)}20%{transform:scale(1.4)}24%,34%{transform:scale(1)}40%,100%{transform:scale(0)}}
-@keyframes nxN{0%,42%{stroke-dashoffset:1}62%,100%{stroke-dashoffset:0}}
-@keyframes nxNG{0%,40%{opacity:0;transform:scale(.7)}46%{opacity:1}62%,88%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(.92)}}
-@keyframes nxShine{0%,63%{transform:skewX(-18deg) translateX(0)}75%,100%{transform:skewX(-18deg) translateX(330px)}}
-@keyframes nxStar{0%,68%{transform:scale(0) rotate(0)}73%{transform:scale(1.35) rotate(90deg)}77%{transform:scale(1) rotate(90deg)}82%{transform:scale(.8) rotate(90deg)}86%{transform:scale(1.1) rotate(90deg)}93%,100%{transform:scale(0) rotate(180deg)}}
-@keyframes nxGlow{0%,66%,100%{filter:drop-shadow(0 6px 18px rgba(59,130,246,.25))}74%{filter:drop-shadow(0 0 22px rgba(239,68,68,.55)) drop-shadow(0 0 10px rgba(255,255,255,.5))}84%{filter:drop-shadow(0 6px 22px rgba(59,130,246,.45))}}
-@media (prefers-reduced-motion:reduce){.nx-anim *{animation:none!important}.nx-ai{display:none}.nx-n path[pathLength]{stroke-dashoffset:0}.nx-anim,.nx-n{animation:none!important;opacity:1}}
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <meta name="google-site-verification"
+              content="m41-YA2o4kXb32RmyuClA1zAXZCyaGaDEUj1QIc5bmc" />
+        <title>
+            Rate Limit Exceeded
+        </title>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="dpaste.com is a pastebin site for easily sharing and storing code snippets. Syntax highlighting, clean interface, markup preview, quick sharing options.">
+        <meta name="keywords" content="dpaste, pastebin, snippets, programming, syntax highlighting, share code, programmer tools">
+        <link rel="apple-touch-icon" sizes="180x180" href="https://dpaste.b-cdn.net/static/pastebin/apple-touch-icon.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="https://dpaste.b-cdn.net/static/pastebin/favicon-16x16.png">
+        <link rel="icon" type="image/png" sizes="32x32" href="https://dpaste.b-cdn.net/static/pastebin/favicon-32x32.png">
+        <link rel="icon" type="image/x-icon" href="https://dpaste.b-cdn.net/static/pastebin/favicon.ico">
+        <link rel="manifest" href="https://dpaste.b-cdn.net/static/pastebin/site.webmanifest">
+        <link rel="me" href="https://fosstodon.org/@dpaste">
+        <link rel="stylesheet" href="https://dpaste.b-cdn.net/static/pastebin/css/normalize.css">
+        <link rel="stylesheet" href="https://dpaste.b-cdn.net/static/pastebin/css/skeleton.css">
+        <link rel="stylesheet" href="https://dpaste.b-cdn.net/static/pastebin/css/main.css">
+        <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css?family=Fira+Mono" rel="stylesheet">
+        <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.8/dist/htmx.min.js" integrity="sha384-/TgkGk7p307TH7EXJDuUlgG3Ce1UVolAOFopFekQkkXihi5u/6OCvVKyz1W+idaz" crossorigin="anonymous"></script>
+        <script defer src="https://media.ethicalads.io/media/client/ethicalads.min.js"></script>
+        <script defer src="https://dpaste.b-cdn.net/static/pastebin/js/base.js"></script>
 
-.hello h2{color:var(--txt);font-size:20px;margin-bottom:6px}
-.hello p{font-size:14px;line-height:1.9}
-#start{margin-top:18px;width:100%;font-weight:700}
-.bar{height:8px;background:var(--line);border-radius:8px;margin-top:14px;overflow:hidden;display:none}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .2s}
-#st{font-size:13px;margin-top:8px;min-height:22px}
+        
+        
 
-/* composer */
-form{padding:10px 12px 12px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
-.box{max-width:760px;margin:0 auto;background:#15171c;border:1px solid #2a2d35;border-radius:24px;padding:12px 12px 10px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:border-color .2s}
-.box:focus-within{border-color:#3b3f4a}
-textarea{display:block;width:100%;resize:none;max-height:160px;min-height:28px;background:none;border:0;color:var(--txt);padding:4px 6px;font:inherit;font-size:15px;line-height:1.7;outline:none}
-textarea::placeholder{color:#6b7180}
-textarea:disabled{opacity:.6}
-.row{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
-#files{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
-#files:empty{display:none}
-.chip{position:relative;width:58px;height:58px;border-radius:12px;overflow:hidden;background:#22252c;border:1px solid #2f333c;display:grid;place-items:center;font-size:10px;color:var(--mut);text-align:center}
-.chip img,.chip video{width:100%;height:100%;object-fit:cover;display:block}
-.chip button{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;border:0;background:#000b;color:#fff;font-size:13px;line-height:20px;cursor:pointer}
-#s.lm-btn,#clip.lm-btn,#mic.lm-btn{width:40px;height:40px;min-width:40px}
-.grp{display:flex;gap:8px}
-#mic.rec .lm-body{background:radial-gradient(circle,#5a0d16 0%,#1a0004 75%)}
-#mic.rec{animation:recp 1.2s ease-in-out infinite}
-#mic.rec .lm-label{color:#ff9aa4}
-@keyframes recp{50%{box-shadow:0 0 0 6px rgba(255,80,100,.18)}}
+        <style></style>
 
-/* drawer (chat history) */
-#shade{position:fixed;inset:0;background:#0009;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
-#drawer{position:fixed;top:0;bottom:0;right:0;width:min(300px,84vw);background:#11141b;border-left:1px solid var(--line);transform:translateX(100%);transition:transform .25s ease;z-index:21;display:flex;flex-direction:column}
-body.open #shade{opacity:1;pointer-events:auto}
-body.open #drawer{transform:none}
-#drawer h3{font-size:15px;padding:18px 16px 10px}
-#list{flex:1;overflow-y:auto;padding:0 8px 16px}
-#list button{display:block;width:100%;text-align:right;background:none;border:0;color:var(--txt);font:inherit;font-size:14px;padding:10px;border-radius:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
-#list button:hover,#list button.on{background:#1c2130}
-#list .empty{color:var(--mut);font-size:13px;padding:10px}
-#toast{position:fixed;bottom:110px;left:50%;transform:translateX(-50%);background:#22262f;color:var(--txt);font-size:13px;padding:8px 14px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30}
-#toast.show{opacity:1}
+        
+    <meta http-equiv="refresh" content="5; url=/HDTXEWX97.txt">
 
-/* ===== Liquid Metal Button (full chrome ring) ===== */
-@property --lm-a{syntax:'<angle>';inherits:false;initial-value:0deg}
-.lm-btn{
-  --lm-ease:cubic-bezier(.34,1.56,.64,1);
-  position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;
-  height:46px;min-width:142px;padding:0 26px;margin:0;border:0;border-radius:100px;background:transparent;
-  color:#d2d5dc;font:inherit;font-size:14px;line-height:1;text-decoration:none;cursor:pointer;
-  user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
-  box-shadow:0 0 0 1px rgba(0,0,0,.3),0 9px 9px rgba(0,0,0,.12),0 2px 5px rgba(0,0,0,.15);
-  transition:transform .8s var(--lm-ease),box-shadow .15s ease;
-}
-.lm-btn.lm-icon{width:40px;height:40px;min-width:40px;padding:0}
-.lm-btn.lm-pressed{transform:translateY(1px) scale(.97);transition:transform .15s ease}
-.lm-btn:focus{outline:none}
-.lm-btn:focus-visible{outline:2px solid #d4d7dd;outline-offset:3px}
-.lm-btn .lm-shader{position:absolute;inset:0;z-index:0;border-radius:inherit;overflow:hidden;pointer-events:none;
-  background:conic-gradient(from var(--lm-a),#4a4e55,#f5f7fa 6%,#ff5a6a 11%,#80848b 17%,#dfe2e6 26%,#3c4046 36%,#ffffff 47%,#ff7480 52%,#868a91 58%,#e8eaee 68%,#6aa8ff 74%,#44484e 81%,#ffd0d4 88%,#cfd2d7 92%,#4a4e55);
-  animation:lm-spin 5s linear infinite}
-.lm-btn.lm-hover .lm-shader{animation-duration:2.5s}
-.lm-btn.lm-fast .lm-shader{animation-duration:.9s}
-.lm-btn .lm-body{position:absolute;inset:2px;z-index:1;border-radius:inherit;background:linear-gradient(180deg,#202020 0%,#000 100%);pointer-events:none}
-.lm-btn.lm-pressed .lm-body{box-shadow:inset 0 2px 4px rgba(0,0,0,.45)}
-.lm-btn .lm-label{position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.5)}
-.lm-btn .lm-label svg{width:18px;height:18px;flex:none}
-.lm-btn .lm-ripples{position:absolute;inset:0;z-index:3;border-radius:inherit;overflow:hidden;pointer-events:none}
-.lm-btn .lm-ripple{position:absolute;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.4) 0%,rgba(255,255,255,0) 70%);transform:translate(-50%,-50%) scale(0);animation:lm-ripple .6s ease-out forwards}
-.lm-btn:disabled{cursor:not-allowed}
-.lm-btn:disabled .lm-label{opacity:.45}
-.lm-btn:disabled .lm-shader{animation-play-state:paused;filter:brightness(.8)}
-@keyframes lm-spin{to{--lm-a:360deg}}
-@keyframes lm-ripple{0%{transform:translate(-50%,-50%) scale(0);opacity:.6}100%{transform:translate(-50%,-50%) scale(4);opacity:0}}
-@media (prefers-reduced-motion:reduce){.lm-btn{transition:none}.lm-btn .lm-shader{animation:none}.lm-btn .lm-ripple{display:none}}
-</style>
-</head>
-<body>
-<header>
-  <button id="hist" class="lm-btn lm-icon" type="button" aria-label="گفتگوهای قبلی" title="گفتگوهای قبلی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 12h8M8 15h5"/></svg></button>
-  <div class="mid">
-    <button id="pill" class="lm-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="گزینه‌های گفتگو"><span id="title"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
-    <div id="menu" role="menu" hidden>
-      <button type="button" role="menuitem" id="copy">کپی گفتگو</button>
-      <button type="button" role="menuitem" id="del">پاک کردن این گفتگو</button>
+
+    </head>
+    
+    <body hx-on:keydown="var path=window.location.pathname; if ((event.key=='n' || event.key=='N') && path && path !== '/' && !path.includes('/duplicate') && !path.includes('/dashboard') && !path.includes('/accounts') && !path.includes('/properties')) { window.location.href = '/'; }">
+        <div id="container">
+            
+            <div class="topbuttons">
+                
+                    <a href="/accounts/login/"
+                       title="Personal dashboard, preferences, API token"
+                       class="button"><b>Sign in</b></a>
+                
+                <a href="/" title="Create a new paste (shortcut: 'N')" class=" button">New</a>
+                <a href="/api/v2/"
+                   title="Paste creation API, with code samples"
+                   class="   button">API</a>
+                <a href="/help/"
+                   title="Usage tips, shortcuts"
+                   class="  button">Help</a>
+                <a href="/about/"
+                   title="Updates, stats, backstory"
+                   class=" button">About</a>
+                <a href="/public/"
+                   title="Public items"
+                   class=" button">Public</a>
+            </div>
+            
+    <div class="error">
+        <h3>Oops!</h3>
+        <p>You have exceeded our rate limit of <b>1 request per second</b>.</p>
+        <p><img class="progressbar" alt="Waiting 5 seconds…" src="https://dpaste.b-cdn.net/static/pastebin/stripes-bar-animation.gif" /> Redirecting in 5 seconds to <b>/HDTXEWX97.txt</b></p>
+        <img src="https://dpaste.b-cdn.net/static/pastebin/tumbeast-running.png" alt="Crazed beast running with a router in its mouth" style="width:100%;height:auto;display:block;">
+        <p>Problem? Please create a <a href="mailto:dpastedotcom@outlook.com">support ticket</a>. </p>
+        <p>» <a href="/terms/">Terms of Service</a></p>
     </div>
-  </div>
-  <button id="new" class="lm-btn lm-icon" type="button" aria-label="گفتگوی جدید" title="گفتگوی جدید"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button>
-</header>
-<div id="chat"><div class="hello" id="hello"><svg class="logo nx-anim" viewBox="-15 -25 235 235" fill="none" aria-hidden="true"><defs><linearGradient id="nxg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9edf2"/><stop offset=".3" stop-color="#8b95a5"/><stop offset=".55" stop-color="#3b82f6"/><stop offset=".8" stop-color="#ef4444"/><stop offset="1" stop-color="#c7ccd4"/></linearGradient><linearGradient id="nxh" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ef4444"/><stop offset=".45" stop-color="#b8c0cc"/><stop offset="1" stop-color="#2563eb"/></linearGradient><linearGradient id="nxh2" gradientUnits="userSpaceOnUse" x1="200" y1="0" x2="0" y2="200"><stop offset="0" stop-color="#ef4444"/><stop offset=".45" stop-color="#b8c0cc"/><stop offset="1" stop-color="#2563eb"/></linearGradient><linearGradient id="nxs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="nxm" maskUnits="userSpaceOnUse" x="-15" y="-25" width="235" height="235"><g stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"><path d="M40 165 V55 a20 20 0 0 1 36-12 L124 120 V35"/><path d="M160 35 V145 a20 20 0 0 1 -36 12 L100 122"/></g></mask></defs><g class="nx-ai" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M28 165 L72 40 L116 165" stroke="url(#nxg)"/><path pathLength="1" d="M47 118 H97" stroke="url(#nxh2)"/><path pathLength="1" d="M160 40 V165" stroke="url(#nxh2)"/><circle class="nx-dot" cx="72" cy="12" r="7" fill="#3b82f6"/><circle class="nx-dot d2" cx="160" cy="12" r="7" fill="#ef4444"/><circle class="nx-dot d3" cx="116" cy="190" r="6" fill="#c7ccd4"/></g><g class="nx-n" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M40 165 V55 a20 20 0 0 1 36-12 L124 120 V35" stroke="url(#nxg)"/><path pathLength="1" d="M160 35 V145 a20 20 0 0 1 -36 12 L100 122" stroke="url(#nxh)"/></g><g mask="url(#nxm)"><rect class="nx-shine" x="-60" y="-25" width="70" height="235" fill="url(#nxs)" transform="skewX(-18)"/></g><g transform="translate(196 6)"><path class="nx-star" d="M0 -24 C3 -6 6 -3 24 0 C6 3 3 6 0 24 C-3 6 -6 3 -24 0 C-6 -3 -3 -6 0 -24Z" fill="url(#nxh)"/></g><g transform="translate(14 192) scale(.45)"><path class="nx-star s2" d="M0 -24 C3 -6 6 -3 24 0 C6 3 3 6 0 24 C-3 6 -6 3 -24 0 C-6 -3 -3 -6 0 -24Z" fill="url(#nxg)"/></g></svg><h2>سلام! من Nexora هستم</h2>
-<p>من مستقیم روی دستگاه خودت اجرا می‌شم. بار اول باید حدود ۱ گیگ دانلود بشم (بهتره با وای‌فای)، دفعه‌های بعد سریع باز می‌شم.</p>
-<button id="start" class="lm-btn" type="button">روشن کردن Nexora</button><div class="bar" id="bar"><i id="fill"></i></div><div id="st"></div></div></div>
-<form id="f"><div class="box">
-  <div id="files"></div>
-  <textarea id="t" rows="1" placeholder="اول Nexora رو روشن کن…" disabled></textarea>
-  <div class="row">
-    <div class="grp">
-      <button class="s lm-btn lm-icon" id="s" aria-label="ارسال" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-      <button class="lm-btn lm-icon" id="mic" type="button" aria-label="گفتن با صدا" aria-pressed="false" title="گفتن با صدا"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
-    </div>
-    <button class="lm-btn lm-icon" id="clip" type="button" aria-label="فرستادن عکس یا ویدئو" title="عکس یا ویدئو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
-    <input type="file" id="pick" accept="image/*,video/*" multiple hidden>
-  </div>
-</div></form>
-<div id="shade"></div>
-<aside id="drawer" aria-label="گفتگوهای قبلی"><h3>گفتگوهای قبلی</h3><div id="list"></div></aside>
-<div id="toast"></div>
 
-<script>
-/* Liquid Metal Button: full chrome ring, press, ripple */
-(() => {
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  function enhance(el){
-    if (el._lm) return; el._lm = true;
-    const mk = c => { const s = document.createElement("span"); s.className = c; return s; };
-    const shader = mk("lm-shader"), body = mk("lm-body"), label = mk("lm-label"), ripples = mk("lm-ripples");
-    while (el.firstChild) label.appendChild(el.firstChild);
-    el.append(shader, body, label, ripples);
-    const press = on => el.classList.toggle("lm-pressed", on && !el.disabled);
-    el.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") el.classList.add("lm-hover"); });
-    el.addEventListener("pointerleave", () => { el.classList.remove("lm-hover"); press(false); });
-    el.addEventListener("pointerdown", () => press(true));
-    ["pointerup","pointercancel","blur","keyup"].forEach(ev => el.addEventListener(ev, () => press(false)));
-    el.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") press(true); });
-    el.addEventListener("click", e => {
-      if (el.disabled) return;
-      const r = el.getBoundingClientRect(), p = e.detail > 0 && e.clientX !== 0;
-      if (!reduce.matches) {
-        const d = mk("lm-ripple");
-        d.style.left = (p ? e.clientX - r.left : r.width / 2) + "px";
-        d.style.top = (p ? e.clientY - r.top : r.height / 2) + "px";
-        ripples.appendChild(d); setTimeout(() => d.remove(), 600);
-      }
-      el.classList.add("lm-fast"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("lm-fast"), 400);
-    });
-  }
-  const all = (root = document) => root.querySelectorAll(".lm-btn").forEach(enhance);
-  all();
-  new MutationObserver(l => l.forEach(m => m.addedNodes.forEach(n => n.nodeType === 1 && (n.matches(".lm-btn") ? enhance(n) : all(n)))))
-    .observe(document.body, { childList: true, subtree: true });
-  window.LiquidMetalButton = { enhance, setLabel: (el, txt) => ((el.querySelector(":scope > .lm-label") || el).textContent = txt) };
-})();
-</script>
-
-<script type="module">
-import { Wllama } from 'https://cdn.jsdelivr.net/npm/@wllama/wllama@4.0.0/esm/index.js';
-const Q = new URLSearchParams(location.search);
-const REPO = Q.get('repo') || 'Amir64657/Nexora-1.5B-GGUF', FILE = Q.get('file') || 'nexora-q4_k_m.gguf';
-const SYS = "تو Nexora هستی، یک دستیار هوش مصنوعی که توسط تیم Open Nexora ساخته شده. هیچ‌وقت نگو Qwen یا ChatGPT یا ساخت شرکت دیگری هستی. به زبان کاربر، دقیق، کوتاه و دوستانه جواب بده.";
-const $ = id => document.getElementById(id);
-const chat = $('chat'), t = $('t'), s = $('s'), st = $('st');
-const label = (el, txt) => window.LiquidMetalButton ? LiquidMetalButton.setLabel(el, txt) : (el.textContent = txt);
-const HELLO = '<div class="hello" id="hello"><svg class="logo nx-anim" viewBox="-15 -25 235 235" fill="none" aria-hidden="true"><defs><linearGradient id="nxg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9edf2"/><stop offset=".3" stop-color="#8b95a5"/><stop offset=".55" stop-color="#3b82f6"/><stop offset=".8" stop-color="#ef4444"/><stop offset="1" stop-color="#c7ccd4"/></linearGradient><linearGradient id="nxh" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ef4444"/><stop offset=".45" stop-color="#b8c0cc"/><stop offset="1" stop-color="#2563eb"/></linearGradient><linearGradient id="nxh2" gradientUnits="userSpaceOnUse" x1="200" y1="0" x2="0" y2="200"><stop offset="0" stop-color="#ef4444"/><stop offset=".45" stop-color="#b8c0cc"/><stop offset="1" stop-color="#2563eb"/></linearGradient><linearGradient id="nxs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="nxm" maskUnits="userSpaceOnUse" x="-15" y="-25" width="235" height="235"><g stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"><path d="M40 165 V55 a20 20 0 0 1 36-12 L124 120 V35"/><path d="M160 35 V145 a20 20 0 0 1 -36 12 L100 122"/></g></mask></defs><g class="nx-ai" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M28 165 L72 40 L116 165" stroke="url(#nxg)"/><path pathLength="1" d="M47 118 H97" stroke="url(#nxh2)"/><path pathLength="1" d="M160 40 V165" stroke="url(#nxh2)"/><circle class="nx-dot" cx="72" cy="12" r="7" fill="#3b82f6"/><circle class="nx-dot d2" cx="160" cy="12" r="7" fill="#ef4444"/><circle class="nx-dot d3" cx="116" cy="190" r="6" fill="#c7ccd4"/></g><g class="nx-n" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M40 165 V55 a20 20 0 0 1 36-12 L124 120 V35" stroke="url(#nxg)"/><path pathLength="1" d="M160 35 V145 a20 20 0 0 1 -36 12 L100 122" stroke="url(#nxh)"/></g><g mask="url(#nxm)"><rect class="nx-shine" x="-60" y="-25" width="70" height="235" fill="url(#nxs)" transform="skewX(-18)"/></g><g transform="translate(196 6)"><path class="nx-star" d="M0 -24 C3 -6 6 -3 24 0 C6 3 3 6 0 24 C-3 6 -6 3 -24 0 C-6 -3 -3 -6 0 -24Z" fill="url(#nxh)"/></g><g transform="translate(14 192) scale(.45)"><path class="nx-star s2" d="M0 -24 C3 -6 6 -3 24 0 C6 3 3 6 0 24 C-3 6 -6 3 -24 0 C-6 -3 -3 -6 0 -24Z" fill="url(#nxg)"/></g></svg><h2>آماده‌ام!</h2><p>هر سؤالی داری بپرس</p></div>';
-let ai = null, hist = [], busy = false, files = [], cur = null;
-const esc = x => x.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const fmt = x => esc(x).replace(/```\w*\n?([\s\S]*?)(```|$)/g, '<pre><code>$1</code></pre>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
-function add(cls, html) { $('hello')?.remove(); const d = document.createElement('div'); d.className = 'm ' + cls; d.innerHTML = html; chat.appendChild(d); chat.scrollTop = chat.scrollHeight; return d; }
-function toast(msg) { const el = $('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 1800); }
-
-/* chat title: empty until the first message, then made from it */
-const setTitle = x => { $('title').textContent = x || ''; document.title = x ? x + ' · Nexora' : 'Nexora'; };
-const makeTitle = q => { const w = q.replace(/\s+/g, ' ').trim().split(' ').slice(0, 6).join(' '); return w.length > 40 ? w.slice(0, 40) + '…' : w; };
-
-/* saved chats (kept on this device only) */
-const KEY = 'nexora-chats';
-const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
-function save() {
-  if (!cur || !hist.length) return;
-  const all = load().filter(c => c.id !== cur.id);
-  all.unshift({ id: cur.id, title: cur.title, msgs: hist });
-  try { localStorage.setItem(KEY, JSON.stringify(all.slice(0, 50))); } catch {}
-}
-function renderList() {
-  const all = load(), list = $('list');
-  list.innerHTML = all.length ? '' : '<div class="empty">هنوز گفتگویی نداری</div>';
-  all.forEach(c => {
-    const b = document.createElement('button'); b.textContent = c.title || 'گفتگو';
-    if (cur && c.id === cur.id) b.className = 'on';
-    b.onclick = () => openChat(c); list.appendChild(b);
-  });
-}
-function openChat(c) {
-  if (busy) return;
-  cur = { id: c.id, title: c.title }; hist = c.msgs.slice(); setTitle(c.title);
-  chat.innerHTML = '';
-  hist.forEach(m => add(m.role === 'user' ? 'u' : 'b', m.role === 'user' ? esc(m.content) : fmt(m.content)));
-  document.body.classList.remove('open');
-}
-$('hist').onclick = () => { renderList(); document.body.classList.add('open'); };
-$('shade').onclick = () => document.body.classList.remove('open');
-addEventListener('keydown', e => { if (e.key === 'Escape') document.body.classList.remove('open'); });
-
-const menu = $('menu'), pill = $('pill');
-const closeMenu = () => { menu.hidden = true; pill.setAttribute('aria-expanded', 'false'); };
-pill.onclick = e => { e.stopPropagation(); menu.hidden = !menu.hidden; pill.setAttribute('aria-expanded', String(!menu.hidden)); };
-document.addEventListener('click', e => { if (!menu.contains(e.target)) closeMenu(); });
-$('del').onclick = () => {
-  closeMenu(); if (busy) return;
-  if (cur) { try { localStorage.setItem(KEY, JSON.stringify(load().filter(c => c.id !== cur.id))); } catch {} }
-  $('new').click(); toast('گفتگو پاک شد');
-};
-
-/* voice typing: tap the mic, talk, and it types what you say */
-const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-let rec = null, recOn = false, baseText = '';
-const mic = $('mic');
-function stopRec() { recOn = false; mic.classList.remove('rec'); mic.setAttribute('aria-pressed', 'false'); try { rec && rec.stop(); } catch {} }
-mic.onclick = () => {
-  if (!SR) return toast('مرورگرت تایپ با صدا رو پشتیبانی نمی‌کنه، با Chrome امتحان کن');
-  if (t.disabled) return toast('اول Nexora رو روشن کن');
-  if (recOn) return stopRec();
-  rec = new SR();
-  rec.lang = /^en/i.test(t.value) ? 'en-US' : 'fa-IR';
-  rec.interimResults = true; rec.continuous = true;
-  baseText = t.value ? t.value.trim() + ' ' : '';
-  rec.onresult = e => {
-    let fin = '', tmp = '';
-    for (let k = 0; k < e.results.length; k++) {
-      const r = e.results[k]; (r.isFinal ? (fin += r[0].transcript) : (tmp += r[0].transcript));
-    }
-    t.value = baseText + fin + tmp; t.oninput();
-  };
-  rec.onerror = e => { if (e.error === 'not-allowed') toast('اجازه‌ی میکروفون داده نشده'); else if (e.error !== 'no-speech' && e.error !== 'aborted') toast('صدا گرفته نشد'); stopRec(); };
-  rec.onend = () => { if (recOn) stopRec(); t.focus(); };
-  try { rec.start(); recOn = true; mic.classList.add('rec'); mic.setAttribute('aria-pressed', 'true'); toast('بگو، دارم می‌نویسم…'); } catch { stopRec(); }
-};
-
-$('copy').onclick = async () => { closeMenu();
-  if (!hist.length) return toast('هنوز چیزی برای کپی نیست');
-  const txt = hist.map(m => (m.role === 'user' ? 'من: ' : 'Nexora: ') + m.content).join('\n\n');
-  try { await navigator.clipboard.writeText(txt); toast('گفتگو کپی شد'); } catch { toast('کپی نشد'); }
-};
-
-/* photo / video attachments */
-$('clip').onclick = () => $('pick').click();
-$('pick').onchange = () => {
-  for (const f of $('pick').files) {
-    if (files.length >= 4) { toast('حداکثر ۴ فایل'); break; }
-    files.push({ file: f, url: URL.createObjectURL(f) });
-  }
-  $('pick').value = ''; drawFiles();
-};
-function drawFiles() {
-  const box = $('files'); box.innerHTML = '';
-  files.forEach((x, k) => {
-    const c = document.createElement('div'); c.className = 'chip';
-    c.innerHTML = x.file.type.startsWith('image/') ? `<img src="${x.url}" alt="">`
-      : x.file.type.startsWith('video/') ? `<video src="${x.url}" muted playsinline></video>` : esc(x.file.name);
-    const del = document.createElement('button'); del.type = 'button'; del.textContent = '×'; del.setAttribute('aria-label', 'حذف فایل');
-    del.onclick = () => { URL.revokeObjectURL(x.url); files.splice(k, 1); drawFiles(); };
-    c.appendChild(del); box.appendChild(c);
-  });
-}
-
-$('start').onclick = async () => {
-  $('start').disabled = true; label($('start'), 'در حال آماده‌سازی…'); $('bar').style.display = 'block';
-  try {
-    ai = new Wllama({ default: 'https://cdn.jsdelivr.net/npm/@wllama/wllama@4.0.0/esm/wasm/wllama.wasm' }, { suppressNativeLog: true });
-    await ai.loadModelFromHF({ repo: REPO, file: FILE }, {
-      n_ctx: 2048,
-      progressCallback: ({ loaded, total }) => {
-        const p = total ? Math.round(loaded / total * 100) : 0; $('fill').style.width = p + '%';
-        st.textContent = `دانلود: ${p}٪  (${(loaded/1e6).toFixed(0)} از ${(total/1e6).toFixed(0)} مگ)`;
-        if (p >= 100) st.textContent = 'در حال بارگذاری در حافظه…';
-      }
-    });
-    if (!hist.length) chat.innerHTML = HELLO;
-    t.disabled = false; s.disabled = false; t.placeholder = 'پیامت رو بنویس…'; t.focus();
-    window.nexoraReady = true;
-  } catch (e) {
-    console.error(e); st.textContent = '⚠️ ' + (e.message || e) + ' — صفحه رو رفرش کن و دوباره امتحان کن';
-    $('start').disabled = false; label($('start'), 'دوباره امتحان کن');
-  }
-};
-t.oninput = () => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; };
-t.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && innerWidth > 700) { e.preventDefault(); send(); } };
-$('f').onsubmit = e => { e.preventDefault(); send(); };
-$('new').onclick = () => {
-  if (busy) return;
-  hist = []; cur = null; setTitle(''); files.forEach(x => URL.revokeObjectURL(x.url)); files = []; drawFiles();
-  if (ai) chat.innerHTML = HELLO; else location.reload();
-};
-async function send() {
-  if (recOn) stopRec();
-  const q = t.value.trim(); if ((!q && !files.length) || busy || !ai) return;
-  busy = true; s.disabled = true; t.value = ''; t.style.height = 'auto';
-  if (!cur) { cur = { id: Date.now().toString(36), title: makeTitle(q || files[0].file.name) }; setTitle(cur.title); }
-  const sent = files; files = []; drawFiles();
-  const media = sent.length ? '<div class="media">' + sent.map(x =>
-    x.file.type.startsWith('image/') ? `<img src="${x.url}" alt="">`
-    : x.file.type.startsWith('video/') ? `<video src="${x.url}" controls playsinline></video>`
-    : `<span class="fn">${esc(x.file.name)}</span>`).join('') + '</div>' : '';
-  add('u', media + esc(q));
-  // this model only reads text, so it is told which files were sent
-  const note = sent.length ? `\n[کاربر ${sent.length} فایل فرستاد: ${sent.map(x => x.file.name).join('، ')}. تو فقط متن رو می‌فهمی و محتوای عکس یا ویدئو رو نمی‌بینی؛ اگه لازمه از کاربر بخواه توضیحش بده.]` : '';
-  hist.push({ role: 'user', content: (q || '') + note });
-  const b = add('b', '<span class="dots"><span></span><span></span><span></span></span>'); let out = '';
-  try {
-    await ai.createChatCompletion({
-      messages: [{ role: 'system', content: SYS }, ...hist.slice(-8)],
-      stream: true, max_tokens: 600, temperature: 0.6, top_p: 0.9,
-      onData: ch => { const c = ch?.choices?.[0]?.delta?.content; if (c) { out += c; b.innerHTML = fmt(out); chat.scrollTop = chat.scrollHeight; } }
-    });
-    if (!out) b.textContent = '…';
-    hist.push({ role: 'assistant', content: out }); save();
-  } catch (e) { console.error(e); b.textContent = '⚠️ ' + (e.message || 'خطا'); hist.pop(); }
-  busy = false; s.disabled = false; window.lastAnswer = out;
-}
-</script>
-</body>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        </html>
+        </div>
+        
+    </body>
+</html>
