@@ -393,7 +393,7 @@ async function send() {
   const b = add('b', '<span class="dots"><span></span><span></span><span></span></span>'); let out = '';
   try {
     const msgs = [{ role: 'system', content: SYS }, ...hist.slice(-8)];
-    const tok = c => { out += c; b.innerHTML = fmt(out); chat.scrollTop = chat.scrollHeight; };
+    const tok = c => { out += c; chat.scrollTop = chat.scrollHeight; };
     if (mode === 'server') {
       try { await viaServer(msgs, tok); }
       catch (e) { if (!out) throw new Error('سرور Nexora 4B خاموش شد. صفحه رو رفرش کن تا نسخهٔ سبک روشن بشه.'); }
@@ -401,7 +401,7 @@ async function send() {
       await ai.createChatCompletion({ messages: msgs, stream: true, max_tokens: 600, temperature: 0.6, top_p: 0.9,
         onData: ch => { const c = ch?.choices?.[0]?.delta?.content; if (c) tok(c); } });
     }
-    if (!out) b.textContent = '…';
+    if (out) { b.innerHTML = fmt(out); chat.scrollTop = chat.scrollHeight; } if (!out) b.textContent = '…';
     hist.push({ role: 'assistant', content: out }); save();
   } catch (e) { console.error(e); b.textContent = '⚠️ ' + (e.message || 'خطا'); hist.pop(); }
   busy = false; s.disabled = false; window.lastAnswer = out;
