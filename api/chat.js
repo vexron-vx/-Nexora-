@@ -16,7 +16,7 @@ export default async function handler(req) {
 
     if (!token) {
       return new Response(
-        JSON.stringify({ error: 'کلید دسترسی در ورسل تنظیم نشده است.' }),
+        JSON.stringify({ error: 'کلید GITHUB_TOKEN در ورسل تنظیم نشده است.' }),
         { status: 500, headers: { 'Content-Type': 'application/json' } }
       );
     }
@@ -29,14 +29,16 @@ export default async function handler(req) {
 
     const payloadMessages = [systemPrompt, ...(messages || [])];
 
-    const response = await fetch('https://models.inference.ai.azure.com/chat/completions', {
+    // آدرس رسمی و فعال GitHub Models
+    const response = await fetch('https://models.github.ai/inference/chat/completions', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        Authorization: `Bearer ${token}`,
+        'Accept': 'application/vnd.github+json',
+        Authorization: `Bearer ${token.trim()}`,
       },
       body: JSON.stringify({
-        model: 'DeepSeek-R1',
+        model: 'deepseek/DeepSeek-R1',
         messages: payloadMessages,
         stream: true,
         temperature: 0.7,
@@ -46,7 +48,7 @@ export default async function handler(req) {
     if (!response.ok) {
       const errText = await response.text();
       return new Response(
-        JSON.stringify({ error: `خطا در برقراری ارتباط با مدل: ${errText}` }),
+        JSON.stringify({ error: `خطای گیت‌هاب (${response.status}): ${errText}` }),
         { status: response.status, headers: { 'Content-Type': 'application/json' } }
       );
     }
@@ -61,7 +63,7 @@ export default async function handler(req) {
     });
   } catch (err) {
     return new Response(
-      JSON.stringify({ error: err.message || 'خطای سرور' }),
+      JSON.stringify({ error: `خطای سرور: ${err.message}` }),
       { status: 500, headers: { 'Content-Type': 'application/json' } }
     );
   }
