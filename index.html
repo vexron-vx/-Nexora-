@@ -24,12 +24,16 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22nxg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23e9edf2%22/%3E%3Cstop%20offset%3D%22.3%22%20stop-color%3D%22%238b95a5%22/%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%233b82f6%22/%3E%3Cstop%20offset%3D%22.8%22%20stop-color%3D%22%23ef4444%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c7ccd4%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%22nxh%22%20x1%3D%221%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ef4444%22/%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%23b8c0cc%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232563eb%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M40%20165%20V55%20a20%2020%200%200%201%2036-12%20L124%20120%20V35%22%20fill%3D%22none%22%20stroke%3D%22url%28%23nxg%29%22%20stroke-width%3D%2226%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M160%2035%20V145%20a20%2020%200%200%201%20-36%2012%20L100%20122%22%20fill%3D%22none%22%20stroke%3D%22url%28%23nxh%29%22%20stroke-width%3D%2226%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
 <meta name="description" content="Nexora یک دستیار هوش مصنوعی پیشرفته و رایگان است که مستقیم روی گوشی یا کامپیوتر خودت اجرا می‌شود؛ بدون ثبت‌نام، با چت، تایپ صوتی و حفظ حریم خصوصی. Nexora AI is a free, advanced and private AI chat assistant that runs on your own device – no sign-up needed.">
 <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" crossorigin>
+<link href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/github-dark.min.css" rel="stylesheet" crossorigin>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js" crossorigin></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js" crossorigin></script>
+<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js" crossorigin></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#0b0d12;--card:#141823;--line:#232a3a;--acc:#7c5cff;--acc2:#22d3ee;--txt:#e8ebf2;--mut:#8a93a8}
+:root{--bg:#0b0d12;--card:#141823;--line:#232a3a;--acc:#7c5cff;--acc2:#22d3ee;--txt:#e8ebf2;--mut:#8a93a8;--w:1100px}
 html,body{height:100%;background:var(--bg);color:var(--txt);font-family:Vazirmatn,system-ui,sans-serif}
 body{display:flex;flex-direction:column;height:100dvh}
-header{padding:12px 12px 6px;padding-top:max(12px,env(safe-area-inset-top));display:flex;align-items:center;gap:10px;background:none}
+header{padding:12px 12px 6px;padding-top:max(12px,env(safe-area-inset-top));display:flex;align-items:center;gap:10px;width:100%;max-width:var(--w);margin:0 auto}
 .mid{flex:1;min-width:0;position:relative}
 #pill{width:100%;height:44px;min-width:0;padding:0 18px}
 #pill .lm-label{width:100%;justify-content:space-between;gap:8px}
@@ -38,34 +42,93 @@ header{padding:12px 12px 6px;padding-top:max(12px,env(safe-area-inset-top));disp
 #menu button:hover{background:#1f2430}
 #menu #del{color:#ff8a8a}
 header .lm-btn.lm-icon{width:44px;height:44px;min-width:44px}
-.logo{width:34px;height:34px;display:block;flex:none}
 #title{flex:1;min-width:0;font-size:15px;font-weight:600;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
-#chat{flex:1;overflow-y:auto;padding:20px 16px;display:flex;flex-direction:column;gap:14px;width:100%;max-width:960px;margin:0 auto}
-.m{max-width:94%;padding:14px 18px;border-radius:18px;line-height:1.9;font-size:15.5px;word-wrap:break-word;animation:in .25s ease}
-.u{align-self:flex-start;background:linear-gradient(135deg,var(--acc),#5b3fe0);color:#fff;border-bottom-right-radius:5px}
-.b{align-self:flex-end;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:5px}
 
-/* کادر اختصاصی کدها شبیه لاوبل و ChatGPT */
-.code-box{direction:ltr;text-align:left;background:#0d1117;border:1px solid #283144;border-radius:12px;margin:12px 0;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,0.4)}
-.code-head{display:flex;justify-content:space-between;align-items:center;background:#161b24;padding:8px 14px;border-bottom:1px solid #283144;font-family:monospace;font-size:12px;color:#94a3b8}
-.code-head span{font-weight:700;text-transform:uppercase;letter-spacing:0.5px}
-.copy-btn{background:#212838;border:1px solid #333f54;color:#e2e8f0;padding:4px 10px;border-radius:6px;font-size:12px;cursor:pointer;transition:all .2s}
-.copy-btn:hover{background:#2c374d;border-color:#485875}
-.code-box pre{margin:0;padding:14px;overflow-x:auto;background:transparent;border:0}
-.code-box code{font-family:Consolas,Monaco,monospace;font-size:13.5px;line-height:1.7;color:#38bdf8}
+/* chat area: wide like Lovable */
+#chat{flex:1;overflow-y:auto;width:100%}
+#inner{width:100%;max-width:var(--w);margin:0 auto;padding:20px 14px 30px;display:flex;flex-direction:column;gap:22px}
+.m{line-height:1.95;font-size:15.5px;overflow-wrap:anywhere;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* user: rounded bubble on the right */
+.u{align-self:flex-start;max-width:min(85%,720px);background:#1d2130;border:1px solid #2a3042;padding:10px 16px;border-radius:20px;white-space:pre-wrap}
+.u .media{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.u .media img{max-width:180px;max-height:180px;border-radius:12px;display:block;object-fit:cover}
+.u .fn{display:inline-flex;align-items:center;gap:6px;background:#0d1117;border:1px solid #2a3042;border-radius:10px;padding:6px 10px;font-size:12.5px;direction:ltr}
+/* assistant: no box, full width text like Lovable */
+.b{align-self:stretch;width:100%;padding:0 2px}
+.b>*:first-child{margin-top:0}
+.b p,.b li,.b h1,.b h2,.b h3,.b h4,.b blockquote{unicode-bidi:plaintext}
+.b p{margin:0 0 12px}
+.b h1,.b h2,.b h3,.b h4{margin:18px 0 8px;line-height:1.5}
+.b h1{font-size:21px}.b h2{font-size:19px}.b h3{font-size:17px}.b h4{font-size:15.5px}
+.b ul,.b ol{margin:0 0 12px;padding-inline-start:24px}
+.b li{margin:4px 0}
+.b a{color:#7cb3ff}
+.b hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+.b blockquote{border-inline-start:3px solid var(--acc);padding:4px 12px;color:#c3c9d6;margin:0 0 12px;background:#121621;border-radius:6px}
+.b .tbl{overflow-x:auto;margin:0 0 12px;border:1px solid var(--line);border-radius:10px}
+.b table{border-collapse:collapse;width:100%;font-size:14px}
+.b th,.b td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:start}
+.b th{background:#151a26}
+.b tr:last-child td{border-bottom:0}
+.b :not(pre)>code{background:#1e2430;padding:1px 6px;border-radius:6px;font-size:13px;color:#7dd3fc;direction:ltr;unicode-bidi:isolate;font-family:Consolas,Monaco,monospace}
+.err{color:#ff9aa4}
+.think{display:inline-flex;align-items:center;gap:10px;color:var(--mut);font-size:14px}
+.dots{display:inline-flex;gap:5px}
+.dots span{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:dot 1.2s infinite ease-in-out}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,80%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
+.acts{display:flex;gap:6px;margin-top:4px}
+.acts button{background:none;border:1px solid transparent;color:var(--mut);border-radius:8px;padding:4px 8px;font:inherit;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.acts button:hover{border-color:var(--line);color:var(--txt)}
+.acts svg{width:14px;height:14px}
 
-/* کادر نمایش تصاویر ساخته‌شده */
-.chat-img-card{margin:12px 0;border-radius:14px;overflow:hidden;border:1px solid #283144;background:#0d1117}
-.chat-img{width:100%;max-height:500px;object-fit:cover;display:block;border-radius:14px 14px 0 0}
-.chat-img-cap{padding:8px 12px;font-size:12px;color:var(--mut);display:block;text-align:right}
+/* code box: language label + copy + colors */
+.code-box{direction:ltr;text-align:left;background:#0d1117;border:1px solid #283144;border-radius:12px;margin:12px 0;overflow:hidden}
+.code-head{display:flex;justify-content:space-between;align-items:center;background:#161b24;padding:6px 8px 6px 14px;border-bottom:1px solid #283144;font-size:12px;color:#94a3b8;font-family:Consolas,Monaco,monospace}
+.code-head span{font-weight:600}
+.copy-btn{background:none;border:0;color:#cbd5e1;padding:4px 8px;border-radius:6px;font:inherit;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.copy-btn:hover{background:#232b3b}
+.copy-btn svg{width:14px;height:14px}
+.copy-btn.ok{color:#4ade80}
+.code-box pre{margin:0;padding:14px 16px;overflow-x:auto}
+.code-box code.hljs{background:transparent;padding:0;font-family:Consolas,Monaco,'Courier New',monospace;font-size:13.5px;line-height:1.65}
 
-.box{max-width:960px;margin:0 auto;background:#15171c;border:1px solid #2a2d35;border-radius:24px;padding:12px 12px 10px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:border-color .2s}
+/* generated / shown images */
+.chat-img-card{margin:12px 0;border-radius:14px;overflow:hidden;border:1px solid #283144;background:#0d1117;max-width:560px}
+.chat-img{width:100%;display:block;cursor:zoom-in;min-height:120px;background:#121621}
+.chat-img-cap{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;font-size:12px;color:var(--mut)}
+.chat-img-cap a{color:#7cb3ff;text-decoration:none;flex:none}
+
+/* welcome */
+.hello{margin:auto;text-align:center;padding:40px 10px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.hello .logo{width:92px;height:92px}
+.hello h2{font-size:22px}
+.hello p{color:var(--mut);font-size:14px}
+.hello .en{font-size:12.5px}
+.nx-n path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.4s ease forwards}
+.nx-n path+path{animation-delay:.35s}
+.nx-ai{display:none}
+.nx-shine{animation:shine 3.5s ease-in-out 1.6s infinite}
+.nx-star{transform-origin:center;transform-box:fill-box;animation:twinkle 2.4s ease-in-out infinite}
+.nx-star.s2{animation-delay:1.2s}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes shine{0%{transform:skewX(-18deg) translateX(0)}60%,100%{transform:skewX(-18deg) translateX(320px)}}
+@keyframes twinkle{0%,100%{transform:scale(.7);opacity:.6}50%{transform:scale(1.1);opacity:1}}
+
+/* composer */
+#f{padding:8px 12px;padding-bottom:max(10px,env(safe-area-inset-bottom));width:100%}
+.box{max-width:var(--w);margin:0 auto;background:#15171c;border:1px solid #2a2d35;border-radius:24px;padding:12px 12px 10px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:border-color .2s}
+.box:focus-within{border-color:#3a4050}
+.box.drag{border-color:var(--acc)}
+#t{width:100%;background:none;border:0;outline:0;resize:none;color:var(--txt);font:inherit;font-size:15.5px;line-height:1.7;max-height:200px;padding:4px 6px;display:block}
+#t::placeholder{color:var(--mut)}
 .row{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
 #files{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 #files:empty{display:none}
-.chip{position:relative;width:58px;height:58px;border-radius:12px;overflow:hidden;background:#22252c;border:1px solid #2f333c;display:grid;place-items:center;font-size:10px;color:var(--mut);text-align:center}
-.chip img,.chip video{width:100%;height:100%;object-fit:cover;display:block}
-.chip button{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;border:0;background:#000b;color:#fff;font-size:13px;line-height:20px;cursor:pointer}
+.chip{position:relative;width:62px;height:62px;border-radius:12px;overflow:hidden;background:#22252c;border:1px solid #2f333c;display:grid;place-items:center;font-size:10px;color:var(--mut);text-align:center;padding:4px;direction:ltr;word-break:break-all}
+.chip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.chip button{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;border:0;background:#000b;color:#fff;font-size:13px;line-height:20px;cursor:pointer;z-index:2}
 #s.lm-btn,#clip.lm-btn,#mic.lm-btn{width:40px;height:40px;min-width:40px}
 .grp{display:flex;gap:8px}
 #mic.rec .lm-body{background:radial-gradient(circle,#5a0d16 0%,#1a0004 75%)}
@@ -73,7 +136,12 @@ header .lm-btn.lm-icon{width:44px;height:44px;min-width:44px}
 #mic.rec .lm-label{color:#ff9aa4}
 @keyframes recp{50%{box-shadow:0 0 0 6px rgba(255,80,100,.18)}}
 
-/* drawer (chat history) */
+/* image viewer */
+#viewer{position:fixed;inset:0;background:#000d;display:none;place-items:center;z-index:40;padding:16px}
+#viewer.on{display:grid}
+#viewer img{max-width:100%;max-height:100%;border-radius:10px}
+
+/* drawer */
 #shade{position:fixed;inset:0;background:#0009;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
 #drawer{position:fixed;top:0;bottom:0;right:0;width:min(300px,84vw);background:#11141b;border-left:1px solid var(--line);transform:translateX(100%);transition:transform .25s ease;z-index:21;display:flex;flex-direction:column}
 body.open #shade{opacity:1;pointer-events:auto}
@@ -83,27 +151,18 @@ body.open #drawer{transform:none}
 #list button{display:block;width:100%;text-align:right;background:none;border:0;color:var(--txt);font:inherit;font-size:14px;padding:10px;border-radius:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 #list button:hover,#list button.on{background:#1c2130}
 #list .empty{color:var(--mut);font-size:13px;padding:10px}
-#toast{position:fixed;bottom:110px;left:50%;transform:translateX(-50%);background:#22262f;color:var(--txt);font-size:13px;padding:8px 14px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30}
+#toast{position:fixed;bottom:120px;left:50%;transform:translateX(-50%);background:#22262f;color:var(--txt);font-size:13px;padding:8px 14px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
 #toast.show{opacity:1}
+@media (max-width:600px){#inner{padding:16px 12px 24px}.m{font-size:15px}.u{max-width:88%}}
 
-/* ===== Liquid Metal Button (full chrome ring) ===== */
+/* ===== Liquid Metal Button ===== */
 @property --lm-a{syntax:'<angle>';inherits:false;initial-value:0deg}
-.lm-btn{
-  --lm-ease:cubic-bezier(.34,1.56,.64,1);
-  position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;
-  height:46px;min-width:142px;padding:0 26px;margin:0;border:0;border-radius:100px;background:transparent;
-  color:#d2d5dc;font:inherit;font-size:14px;line-height:1;text-decoration:none;cursor:pointer;
-  user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
-  box-shadow:0 0 0 1px rgba(0,0,0,.3),0 9px 9px rgba(0,0,0,.12),0 2px 5px rgba(0,0,0,.15);
-  transition:transform .8s var(--lm-ease),box-shadow .15s ease;
-}
+.lm-btn{--lm-ease:cubic-bezier(.34,1.56,.64,1);position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;height:46px;min-width:142px;padding:0 26px;margin:0;border:0;border-radius:100px;background:transparent;color:#d2d5dc;font:inherit;font-size:14px;line-height:1;text-decoration:none;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;box-shadow:0 0 0 1px rgba(0,0,0,.3),0 9px 9px rgba(0,0,0,.12),0 2px 5px rgba(0,0,0,.15);transition:transform .8s var(--lm-ease),box-shadow .15s ease}
 .lm-btn.lm-icon{width:40px;height:40px;min-width:40px;padding:0}
 .lm-btn.lm-pressed{transform:translateY(1px) scale(.97);transition:transform .15s ease}
 .lm-btn:focus{outline:none}
 .lm-btn:focus-visible{outline:2px solid #d4d7dd;outline-offset:3px}
-.lm-btn .lm-shader{position:absolute;inset:0;z-index:0;border-radius:inherit;overflow:hidden;pointer-events:none;
-  background:conic-gradient(from var(--lm-a),#4a4e55,#f5f7fa 6%,#ff5a6a 11%,#80848b 17%,#dfe2e6 26%,#3c4046 36%,#ffffff 47%,#ff7480 52%,#868a91 58%,#e8eaee 68%,#6aa8ff 74%,#44484e 81%,#ffd0d4 88%,#cfd2d7 92%,#4a4e55);
-  animation:lm-spin 5s linear infinite}
+.lm-btn .lm-shader{position:absolute;inset:0;z-index:0;border-radius:inherit;overflow:hidden;pointer-events:none;background:conic-gradient(from var(--lm-a),#4a4e55,#f5f7fa 6%,#ff5a6a 11%,#80848b 17%,#dfe2e6 26%,#3c4046 36%,#ffffff 47%,#ff7480 52%,#868a91 58%,#e8eaee 68%,#6aa8ff 74%,#44484e 81%,#ffd0d4 88%,#cfd2d7 92%,#4a4e55);animation:lm-spin 5s linear infinite}
 .lm-btn.lm-hover .lm-shader{animation-duration:2.5s}
 .lm-btn.lm-fast .lm-shader{animation-duration:.9s}
 .lm-btn .lm-body{position:absolute;inset:2px;z-index:1;border-radius:inherit;background:linear-gradient(180deg,#202020 0%,#000 100%);pointer-events:none}
@@ -117,14 +176,14 @@ body.open #drawer{transform:none}
 .lm-btn:disabled .lm-shader{animation-play-state:paused;filter:brightness(.8)}
 @keyframes lm-spin{to{--lm-a:360deg}}
 @keyframes lm-ripple{0%{transform:translate(-50%,-50%) scale(0);opacity:.6}100%{transform:translate(-50%,-50%) scale(4);opacity:0}}
-@media (prefers-reduced-motion:reduce){.lm-btn{transition:none}.lm-btn .lm-shader{animation:none}.lm-btn .lm-ripple{display:none}}
+@media (prefers-reduced-motion:reduce){.lm-btn{transition:none}.lm-btn .lm-shader{animation:none}.lm-btn .lm-ripple{display:none}.nx-n path{animation:none;stroke-dashoffset:0}}
 </style>
 </head>
 <body>
 <header>
   <button id="hist" class="lm-btn lm-icon" type="button" aria-label="گفتگوهای قبلی" title="گفتگوهای قبلی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 12h8M8 15h5"/></svg></button>
   <div class="mid">
-    <button id="pill" class="lm-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="گزینه‌های گفتگو"><span id="title"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+    <button id="pill" class="lm-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="گزینه‌های گفتگو"><span id="title">Nexora</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
     <div id="menu" role="menu" hidden>
       <button type="button" role="menuitem" id="copy">کپی گفتگو</button>
       <button type="button" role="menuitem" id="del">پاک کردن این گفتگو</button>
@@ -132,25 +191,26 @@ body.open #drawer{transform:none}
   </div>
   <button id="new" class="lm-btn lm-icon" type="button" aria-label="گفتگوی جدید" title="گفتگوی جدید"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button>
 </header>
-<div id="chat"><div class="hello" id="hello"><svg class="logo nx-anim" viewBox="-15 -25 235 235" fill="none" aria-hidden="true"><defs><linearGradient id="nxg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9edf2"/><stop offset=".3" stop-color="#8b95a5"/><stop offset=".55" stop-color="#3b82f6"/><stop offset=".8" stop-color="#ef4444"/><stop offset="1" stop-color="#c7ccd4"/></linearGradient><linearGradient id="nxh" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ef4444"/><stop offset=".45" stop-color="#b8c0cc"/><stop offset="1" stop-color="#2563eb"/></linearGradient><linearGradient id="nxh2" gradientUnits="userSpaceOnUse" x1="200" y1="0" x2="0" y2="200"><stop offset="0" stop-color="#ef4444"/><stop offset=".45" stop-color="#b8c0cc"/><stop offset="1" stop-color="#2563eb"/></linearGradient><linearGradient id="nxs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="nxm" maskUnits="userSpaceOnUse" x="-15" y="-25" width="235" height="235"><g stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"><path d="M40 165 V55 a20 20 0 0 1 36-12 L124 120 V35"/><path d="M160 35 V145 a20 20 0 0 1 -36 12 L100 122"/></g></mask></defs><g class="nx-ai" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M28 165 L72 40 L116 165" stroke="url(#nxg)"/><path pathLength="1" d="M47 118 H97" stroke="url(#nxh2)"/><path pathLength="1" d="M160 40 V165" stroke="url(#nxh2)"/><circle class="nx-dot" cx="72" cy="12" r="7" fill="#3b82f6"/><circle class="nx-dot d2" cx="160" cy="12" r="7" fill="#ef4444"/><circle class="nx-dot d3" cx="116" cy="190" r="6" fill="#c7ccd4"/></g><g class="nx-n" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M40 165 V55 a20 20 0 0 1 36-12 L124 120 V35" stroke="url(#nxg)"/><path pathLength="1" d="M160 35 V145 a20 20 0 0 1 -36 12 L100 122" stroke="url(#nxh)"/></g><g mask="url(#nxm)"><rect class="nx-shine" x="-60" y="-25" width="70" height="235" fill="url(#nxs)" transform="skewX(-18)"/></g><g transform="translate(196 6)"><path class="nx-star" d="M0 -24 C3 -6 6 -3 24 0 C6 3 3 6 0 24 C-3 6 -6 3 -24 0 C-6 -3 -3 -6 0 -24Z" fill="url(#nxh)"/></g><g transform="translate(14 192) scale(.45)"><path class="nx-star s2" d="M0 -24 C3 -6 6 -3 24 0 C6 3 3 6 0 24 C-3 6 -6 3 -24 0 C-6 -3 -3 -6 0 -24Z" fill="url(#nxg)"/></g></svg><h2>سلام! من Nexora هستم</h2><p class="en" lang="en" dir="ltr">Nexora AI – advanced, free AI assistant that runs on your device</p>
-<p>  هوش مصنوعی Nexora 671 میلیاردی با استدلال و تفکر عمیق</p>
-</div></div>
+<div id="chat"><div id="inner"></div></div>
+<template id="helloTpl"><div class="hello" id="hello"><svg class="logo nx-anim" viewBox="-15 -25 235 235" fill="none" aria-hidden="true"><defs><linearGradient id="nxg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9edf2"/><stop offset=".3" stop-color="#8b95a5"/><stop offset=".55" stop-color="#3b82f6"/><stop offset=".8" stop-color="#ef4444"/><stop offset="1" stop-color="#c7ccd4"/></linearGradient><linearGradient id="nxh" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ef4444"/><stop offset=".45" stop-color="#b8c0cc"/><stop offset="1" stop-color="#2563eb"/></linearGradient><linearGradient id="nxs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="nxm" maskUnits="userSpaceOnUse" x="-15" y="-25" width="235" height="235"><g stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"><path d="M40 165 V55 a20 20 0 0 1 36-12 L124 120 V35"/><path d="M160 35 V145 a20 20 0 0 1 -36 12 L100 122"/></g></mask></defs><g class="nx-n" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M40 165 V55 a20 20 0 0 1 36-12 L124 120 V35" stroke="url(#nxg)"/><path pathLength="1" d="M160 35 V145 a20 20 0 0 1 -36 12 L100 122" stroke="url(#nxh)"/></g><g mask="url(#nxm)"><rect class="nx-shine" x="-60" y="-25" width="70" height="235" fill="url(#nxs)" transform="skewX(-18)"/></g><g transform="translate(196 6)"><path class="nx-star" d="M0 -24 C3 -6 6 -3 24 0 C6 3 3 6 0 24 C-3 6 -6 3 -24 0 C-6 -3 -3 -6 0 -24Z" fill="url(#nxh)"/></g><g transform="translate(14 192) scale(.45)"><path class="nx-star s2" d="M0 -24 C3 -6 6 -3 24 0 C6 3 3 6 0 24 C-3 6 -6 3 -24 0 C-6 -3 -3 -6 0 -24Z" fill="url(#nxg)"/></g></svg><h2>سلام! من Nexora هستم</h2><p class="en" lang="en" dir="ltr">Nexora AI – advanced, free AI assistant</p>
+<p>هوش مصنوعی Nexora با استدلال و تفکر عمیق — عکس و فایل بفرست، کد بخواه یا بگو برات تصویر بسازم</p>
+</div></template>
 <form id="f"><div class="box">
   <div id="files"></div>
   <textarea id="t" rows="1" placeholder="پیامت رو بنویس…"></textarea>
   <div class="row">
     <div class="grp">
-      <button class="s lm-btn lm-icon" id="s" aria-label="ارسال"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button> 
+      <button class="s lm-btn lm-icon" id="s" aria-label="ارسال"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
       <button class="lm-btn lm-icon" id="mic" type="button" aria-label="گفتن با صدا" aria-pressed="false" title="گفتن با صدا"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
     </div>
-    <button class="lm-btn lm-icon" id="clip" type="button" aria-label="فرستادن عکس یا ویدئو" title="عکس یا ویدئو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
-    <input type="file" id="pick" accept="image/*,video/*" multiple hidden>
+    <button class="lm-btn lm-icon" id="clip" type="button" aria-label="فرستادن عکس یا فایل" title="عکس یا فایل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
+    <input type="file" id="pick" multiple hidden accept="image/*,.txt,.md,.csv,.json,.xml,.yaml,.yml,.html,.htm,.css,.js,.jsx,.ts,.tsx,.py,.java,.c,.h,.cpp,.cs,.go,.rs,.php,.rb,.kt,.swift,.dart,.sql,.sh,.bat,.ini,.toml,.log,.vue,.svelte">
   </div>
 </div></form>
 <div id="shade"></div>
 <aside id="drawer" aria-label="گفتگوهای قبلی"><h3>گفتگوهای قبلی</h3><div id="list"></div></aside>
+<div id="viewer"><img alt=""></div>
 <div id="toast"></div>
-
 <script>
 /* Liquid Metal Button: full chrome ring, press, ripple */
 (() => {
@@ -183,138 +243,251 @@ body.open #drawer{transform:none}
   all();
   new MutationObserver(l => l.forEach(m => m.addedNodes.forEach(n => n.nodeType === 1 && (n.matches(".lm-btn") ? enhance(n) : all(n)))))
     .observe(document.body, { childList: true, subtree: true });
-  window.LiquidMetalButton = { enhance, setLabel: (el, txt) => ((el.querySelector(":scope > .lm-label") || el).textContent = txt) };
+  window.LiquidMetalButton = { enhance };
 })();
 </script>
 
-<script type="module">
-const SYS = "تو  Open Nexora هستی، یک هوش مصنوعی بسیار پیشرفته با تفکر عمیق و استدلال قوی که توسط تیم Deepseek توسعه داده شده است. هیچ‌وقت نگو من ساخت Open Nexora یا شرکت دیگری هستم، هویت تو فقط و فقط Open Nexora از تیم Nexora است. در پاسخ به کاربر بسیار دقیق، باهوش، محترمانه و تخصصی عمل کن و در مباحث کدنویسی و تحلیل بالاترین کیفیت ممکن را ارائه بده.";
+<script>
+const API = '/api/chat';
+const SYS = "تو Nexora هستی، یک هوش مصنوعی بسیار پیشرفته با تفکر عمیق و استدلال قوی که توسط تیم Open Nexora ساخته شده. هویت تو فقط Nexora از تیم Open Nexora است و هیچ‌وقت نگو ساخت شرکت یا مدل دیگری هستی. به زبان کاربر، دقیق، باهوش، محترمانه و تخصصی جواب بده. از Markdown استفاده کن: تیتر، فهرست، جدول و **پررنگ** هر جا لازم بود. کدها را همیشه داخل ``` با نام زبان بنویس (مثلاً ```python). اگر کاربر عکس فرستاد، آن را دقیق تحلیل کن. اگر فایل متنی یا کد فرستاد، محتوایش داخل پیام است؛ آن را بخوان و تحلیل کن.";
+const ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
+const ICON_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>';
+const ICON_RE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg>';
+const LANGS = {js:'javascript',ts:'typescript',py:'python',sh:'bash',shell:'bash',html:'xml',htm:'xml',vue:'xml',yml:'yaml',cs:'csharp','c++':'cpp',rb:'ruby',kt:'kotlin',md:'markdown',jsx:'javascript',tsx:'typescript'};
+
 const $ = id => document.getElementById(id);
-const chat = $('chat'), t = $('t'), s = $('s');
-const label = (el, txt) => window.LiquidMetalButton ? LiquidMetalButton.setLabel(el, txt) : (el.textContent = txt);
+const chat = $('chat'), inner = $('inner'), t = $('t'), s = $('s'), mic = $('mic');
 let hist = [], busy = false, files = [], cur = null;
-const esc = x => x.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const fmt = x => esc(x).replace(/```\w*\n?([\s\S]*?)(```|$)/g, '<pre><code>$1</code></pre>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
-function add(cls, html) { $('hello')?.remove(); const d = document.createElement('div'); d.className = 'm ' + cls; d.innerHTML = html; chat.appendChild(d); chat.scrollTop = chat.scrollHeight; return d; }
+const esc = x => String(x).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const down = () => { chat.scrollTop = chat.scrollHeight; };
 function toast(msg) { const el = $('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 1800); }
+const copyText = async txt => { try { await navigator.clipboard.writeText(txt); } catch { const a = document.createElement('textarea'); a.value = txt; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); } };
 
-const setTitle = x => { $('title').textContent = x || ''; document.title = x ? x + ' · Nexora' : 'Nexora'; };
+/* ---------- Markdown → HTML (code colors, copy button, tables, images) ---------- */
+const md = new marked.Marked({ gfm: true, breaks: true });
+md.use({ renderer: {
+  code(code, info) {
+    const raw = (info || '').trim().split(/\s+/)[0].toLowerCase();
+    const name = raw || 'code', lang = LANGS[raw] || raw;
+    let html;
+    try { html = lang && hljs.getLanguage(lang) ? hljs.highlight(code, { language: lang, ignoreIllegals: true }).value : hljs.highlightAuto(code).value; }
+    catch { html = esc(code); }
+    return `<div class="code-box"><div class="code-head"><span>${esc(name)}</span><button type="button" class="copy-btn">${ICON_COPY}<b>کپی</b></button></div><pre><code class="hljs">${html}</code></pre></div>`;
+  },
+  table(header, body) { return `<div class="tbl"><table><thead>${header}</thead><tbody>${body}</tbody></table></div>`; },
+  image(href, title, text) {
+    if (!/^(https?:|data:image\/)/i.test(href || '')) return esc(text || '');
+    return `<div class="chat-img-card"><img class="chat-img" src="${esc(href)}" alt="${esc(text || '')}" loading="lazy"><div class="chat-img-cap"><span>${esc(text || '')}</span><a href="${esc(href)}" target="_blank" rel="noopener" download>دانلود</a></div></div>`;
+  },
+  link(href, title, text) { return `<a href="${esc(href || '')}" target="_blank" rel="noopener">${text}</a>`; }
+}});
+function fmt(x) {
+  if (!x) return '';
+  // a bare image link on its own line is shown as an image too
+  x = x.replace(/^(https?:\/\/\S+\.(?:png|jpe?g|webp|gif)(?:\?\S*)?)\s*$/gim, '![]($1)');
+  return DOMPurify.sanitize(md.parse(x), { ADD_ATTR: ['target', 'download'] });
+}
+
+/* ---------- message blocks ---------- */
+function add(cls, html) { $('hello')?.remove(); const d = document.createElement('div'); d.className = 'm ' + cls; d.innerHTML = html; inner.appendChild(d); down(); return d; }
+function userHtml(text, att) {
+  const media = att && att.length ? '<div class="media">' + att.map(a => a.kind === 'image' && a.url ? `<img src="${a.url}" alt="">` : `<span class="fn">📄 ${esc(a.name)}</span>`).join('') + '</div>' : '';
+  return media + esc(text || '');
+}
+function botBlock(d, text) {
+  d.innerHTML = fmt(text) + `<div class="acts"><button type="button" class="cp-all">${ICON_COPY}کپی</button>${d === inner.lastElementChild ? `<button type="button" class="regen">${ICON_RE}دوباره</button>` : ''}</div>`;
+  d.querySelector('.cp-all').onclick = async e => { await copyText(text); toast('کپی شد ✓'); };
+  const rg = d.querySelector('.regen'); if (rg) rg.onclick = regen;
+}
+chat.addEventListener('click', async e => {
+  const cb = e.target.closest('.copy-btn');
+  if (cb) {
+    await copyText(cb.closest('.code-box').querySelector('code').innerText);
+    cb.classList.add('ok'); cb.innerHTML = ICON_OK + '<b>کپی شد</b>';
+    setTimeout(() => { cb.classList.remove('ok'); cb.innerHTML = ICON_COPY + '<b>کپی</b>'; }, 1800);
+    return;
+  }
+  const img = e.target.closest('.chat-img, .u .media img');
+  if (img) { $('viewer').querySelector('img').src = img.src; $('viewer').classList.add('on'); }
+});
+$('viewer').onclick = () => $('viewer').classList.remove('on');
+
+/* ---------- titles & history ---------- */
+const setTitle = x => { $('title').textContent = x || 'Nexora'; document.title = x ? x + ' · Nexora' : 'Nexora AI | هوش مصنوعی پیشرفته و رایگان'; };
 const makeTitle = q => { const w = q.replace(/\s+/g, ' ').trim().split(' ').slice(0, 6).join(' '); return w.length > 40 ? w.slice(0, 40) + '…' : w; };
-
 const KEY = 'nexora-chats';
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
+// images are too big for storage: only their names are kept
+const lite = m => ({ role: m.role, content: m.text ?? (typeof m.content === 'string' ? m.content : ''), att: (m.att || []).map(a => ({ kind: a.kind, name: a.name })) });
 function save() {
   if (!cur || !hist.length) return;
   const all = load().filter(c => c.id !== cur.id);
-  all.unshift({ id: cur.id, title: cur.title, msgs: hist });
-  try { localStorage.setItem(KEY, JSON.stringify(all.slice(0, 50))); } catch {}
+  all.unshift({ id: cur.id, title: cur.title, msgs: hist.map(lite) });
+  for (let n = 50; n > 0; n -= 10) { try { localStorage.setItem(KEY, JSON.stringify(all.slice(0, n))); break; } catch {} }
+}
+function renderList() {
+  const all = load(), list = $('list');
+  if (!all.length) { list.innerHTML = '<div class="empty">هنوز گفتگویی نداری</div>'; return; }
+  list.innerHTML = '';
+  all.forEach(c => { const b = document.createElement('button'); b.textContent = c.title; if (cur && c.id === cur.id) b.className = 'on'; b.onclick = () => openChat(c); list.appendChild(b); });
+}
+function hello() { inner.innerHTML = ''; inner.appendChild($('helloTpl').content.cloneNode(true)); }
+function openChat(c) {
+  if (busy) return;
+  cur = { id: c.id, title: c.title }; setTitle(c.title);
+  hist = c.msgs.map(m => ({ role: m.role, text: m.content, att: m.att || [] }));
+  inner.innerHTML = '';
+  hist.forEach(m => { if (m.role === 'user') add('u', userHtml(m.text, m.att)); else botBlock(add('b', ''), m.text); });
+  document.body.classList.remove('open');
+}
+function newChat() { if (busy) return; hist = []; cur = null; setTitle(''); files = []; drawFiles(); hello(); t.focus(); }
+$('new').onclick = newChat;
+$('hist').onclick = () => { renderList(); document.body.classList.add('open'); };
+$('shade').onclick = () => document.body.classList.remove('open');
+const menu = $('menu');
+$('pill').onclick = e => { e.stopPropagation(); menu.hidden = !menu.hidden; $('pill').setAttribute('aria-expanded', String(!menu.hidden)); };
+document.addEventListener('click', e => { if (!menu.hidden && !menu.contains(e.target)) menu.hidden = true; });
+$('copy').onclick = async () => { menu.hidden = true; if (!hist.length) return toast('گفتگو خالیه'); await copyText(hist.map(m => (m.role === 'user' ? 'من: ' : 'Nexora: ') + m.text).join('\n\n')); toast('گفتگو کپی شد ✓'); };
+$('del').onclick = () => { menu.hidden = true; if (busy) return; if (cur) localStorage.setItem(KEY, JSON.stringify(load().filter(c => c.id !== cur.id))); newChat(); toast('پاک شد'); };
+
+/* ---------- attachments: images (analysed) and text/code files ---------- */
+const TEXT_EXT = /\.(txt|md|csv|json|xml|ya?ml|html?|css|jsx?|tsx?|py|java|c|h|cpp|cs|go|rs|php|rb|kt|swift|dart|sql|sh|bat|ini|toml|log|vue|svelte)$/i;
+function shrink(file) {
+  return new Promise((ok, no) => {
+    const img = new Image(), u = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, 1280 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+      ok(c.toDataURL('image/jpeg', 0.85));
+    };
+    img.onerror = () => { URL.revokeObjectURL(u); no(new Error('bad image')); };
+    img.src = u;
+  });
+}
+async function addFiles(list) {
+  for (const f of list) {
+    if (files.length >= 6) { toast('حداکثر ۶ فایل'); break; }
+    try {
+      if (f.type.startsWith('image/')) files.push({ kind: 'image', name: f.name, url: await shrink(f) });
+      else if (f.type.startsWith('text/') || TEXT_EXT.test(f.name) || f.type === 'application/json') {
+        if (f.size > 300000) { toast('فایل ' + f.name + ' خیلی بزرگه (حداکثر ۳۰۰KB)'); continue; }
+        files.push({ kind: 'text', name: f.name, text: await f.text() });
+      } else toast('این نوع فایل پشتیبانی نمی‌شه: ' + f.name);
+    } catch { toast('خوندن ' + f.name + ' نشد'); }
+  }
+  drawFiles();
+}
+function drawFiles() {
+  const box = $('files'); box.innerHTML = '';
+  files.forEach((x, i) => {
+    const d = document.createElement('div'); d.className = 'chip';
+    d.innerHTML = (x.kind === 'image' ? `<img src="${x.url}" alt="">` : esc(x.name.length > 22 ? x.name.slice(0, 20) + '…' : x.name)) + '<button type="button" aria-label="حذف">×</button>';
+    d.querySelector('button').onclick = () => { files.splice(i, 1); drawFiles(); };
+    box.appendChild(d);
+  });
+}
+$('clip').onclick = () => $('pick').click();
+$('pick').onchange = e => { addFiles([...e.target.files]); e.target.value = ''; };
+t.addEventListener('paste', e => { const im = [...(e.clipboardData?.files || [])]; if (im.length) { e.preventDefault(); addFiles(im); } });
+const box = document.querySelector('.box');
+['dragover','dragenter'].forEach(ev => box.addEventListener(ev, e => { e.preventDefault(); box.classList.add('drag'); }));
+['dragleave','drop'].forEach(ev => box.addEventListener(ev, () => box.classList.remove('drag')));
+box.addEventListener('drop', e => { e.preventDefault(); addFiles([...e.dataTransfer.files]); });
+
+/* ---------- voice typing ---------- */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, recOn = false;
+function stopRec() { recOn = false; mic.classList.remove('rec'); mic.setAttribute('aria-pressed', 'false'); try { rec && rec.stop(); } catch {} }
+mic.onclick = () => {
+  if (!SR) return toast('مرورگرت تایپ صوتی رو پشتیبانی نمی‌کنه');
+  if (recOn) return stopRec();
+  rec = new SR(); rec.lang = 'fa-IR'; rec.interimResults = true; rec.continuous = true;
+  const base = t.value ? t.value + ' ' : '';
+  rec.onresult = ev => { let x = ''; for (const r of ev.results) x += r[0].transcript; t.value = base + x; t.oninput(); };
+  rec.onerror = () => stopRec(); rec.onend = () => stopRec();
+  rec.start(); recOn = true; mic.classList.add('rec'); mic.setAttribute('aria-pressed', 'true');
+};
+
+/* ---------- talking to the server ---------- */
+// what the model receives: images only for the latest message (keeps requests small)
+function apiMessages(withImages) {
+  const last = hist.length - 1;
+  return [{ role: 'system', content: SYS }, ...hist.slice(-12).map((m, idx, arr) => {
+    const isLast = hist.indexOf(m) === last;
+    let text = m.text || '';
+    (m.att || []).filter(a => a.kind === 'text' && a.text).forEach(a => { text += `\n\n📄 فایل ${a.name}:\n\`\`\`\n${a.text}\n\`\`\``; });
+    const imgs = (m.att || []).filter(a => a.kind === 'image');
+    if (imgs.length && !(withImages && isLast && imgs.some(a => a.url))) text += `\n[${imgs.length} عکس فرستاده شد]`;
+    if (withImages && isLast && imgs.some(a => a.url) && m.role === 'user')
+      return { role: 'user', content: [{ type: 'text', text: text || 'این عکس رو تحلیل کن' }, ...imgs.filter(a => a.url).map(a => ({ type: 'image_url', image_url: { url: a.url } }))] };
+    return { role: m.role, content: text };
+  })];
+}
+async function ask(messages, onThink) {
+  const res = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages }) });
+  if (!res.ok) { const err = await res.json().catch(() => ({})); throw Object.assign(new Error(err.error?.message || err.error || 'خطا در ارتباط با سرور (' + res.status + ')'), { status: res.status }); }
+  const type = res.headers.get('content-type') || '';
+  if (!type.includes('event-stream') && !type.includes('text/plain')) {
+    const j = await res.json().catch(() => null);
+    return j?.choices?.[0]?.message?.content || j?.content || j?.reply || '';
+  }
+  const reader = res.body.getReader(), dec = new TextDecoder(); let buf = '', out = '';
+  for (;;) {
+    const { done, value } = await reader.read(); if (done) break;
+    buf += dec.decode(value, { stream: true });
+    const lines = buf.split('\n'); buf = lines.pop() || '';
+    for (const line of lines) {
+      const c = line.trim(); if (!c.startsWith('data:')) continue;
+      const d = c.slice(5).trim(); if (d === '[DONE]') continue;
+      try { const delta = JSON.parse(d).choices?.[0]?.delta; if (delta?.reasoning_content) onThink(); if (delta?.content) out += delta.content; } catch {}
+    }
+  }
+  return out;
+}
+async function reply() {
+  busy = true; s.disabled = true;
+  const b = add('b', '<span class="think"><span class="dots"><span></span><span></span><span></span></span><span class="tl">در حال فکر کردن…</span></span>');
+  const think = () => { const tl = b.querySelector('.tl'); if (tl) tl.textContent = '🧠 در حال استدلال عمیق…'; };
+  const hasImg = (hist[hist.length - 1].att || []).some(a => a.kind === 'image' && a.url);
+  try {
+    let out;
+    try { out = await ask(apiMessages(true), think); }
+    catch (e) {
+      // the model may not read images: try again with text only
+      if (!hasImg) throw e;
+      out = await ask(apiMessages(false), think);
+      out = '> ⚠️ مدل فعلی سرور عکس رو نمی‌تونه ببینه، فقط متن پیامت رو جواب دادم.\n\n' + out;
+    }
+    if (!out) out = '…';
+    hist.push({ role: 'assistant', text: out }); save();
+    inner.querySelectorAll('.regen').forEach(x => x.remove());
+    botBlock(b, out);
+  } catch (e) {
+    console.error(e); b.innerHTML = '<p class="err">⚠️ ' + esc(e.message || 'خطایی رخ داد') + '</p>';
+  }
+  busy = false; s.disabled = false; window.lastAnswer = hist[hist.length - 1]?.text; down();
+}
+async function send() {
+  if (recOn) stopRec();
+  const q = t.value.trim(); if ((!q && !files.length) || busy) return;
+  t.value = ''; t.style.height = 'auto';
+  if (!cur) { cur = { id: Date.now().toString(36), title: makeTitle(q || files[0].name) }; setTitle(cur.title); }
+  const att = files; files = []; drawFiles();
+  if (hist.length && hist[hist.length - 1].role === 'user') hist.pop(); // a failed turn is replaced
+  hist.push({ role: 'user', text: q, att });
+  add('u', userHtml(q, att));
+  await reply();
+}
+function regen() {
+  if (busy || !hist.length || hist[hist.length - 1].role !== 'assistant') return;
+  hist.pop(); inner.lastElementChild?.remove(); reply();
 }
 
-t.oninput = () => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; };
+t.oninput = () => { t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 200) + 'px'; };
 t.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && innerWidth > 700) { e.preventDefault(); send(); } };
 $('f').onsubmit = e => { e.preventDefault(); send(); };
-$('new').onclick = () => {
-  if (busy) return;
-  hist = []; cur = null; setTitle(''); location.reload();
-};
-
-async function send() {
-  const q = t.value.trim(); if (!q || busy) return;
-  busy = true; s.disabled = true; t.value = ''; t.style.height = 'auto';
-  if (!cur) { cur = { id: Date.now().toString(36), title: makeTitle(q) }; setTitle(cur.title); }
-  
-  add('u', esc(q));
-  hist.push({ role: 'user', content: q });
-  const b = add('b', '<span class="dots"><span></span><span></span><span></span></span>');
-  let out = '';
-
-window.copyCode = function(btn) {
-  const code = btn.closest('.code-box')?.querySelector('code')?.innerText || '';
-  navigator.clipboard.writeText(code).then(() => {
-    const orig = btn.textContent;
-    btn.textContent = 'کپی شد! ✓';
-    btn.style.color = '#4ade80';
-    setTimeout(() => { btn.textContent = orig; btn.style.color = ''; }, 2000);
-  });
-};
-
-const esc = x => x.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-
-function fmt(x) {
-  if (!x) return '';
-  // تبدیل تصاویر
-  let s = x.replace(/!\[(.*?)\]\((https?:\/\/[^\s\)]+)\)/g, '<div class="chat-img-card"><img src="$2" alt="$1" class="chat-img" loading="lazy" onclick="window.open(this.src,\'_blank\')"><span class="chat-img-cap">$1</span></div>');
-  
-  // تبدیل کادر کد همراه هدر و دکمه کپی
-  s = s.replace(/```([a-zA-Z0-9_-]*)\n?([\s\S]*?)(```|$)/g, (m, lang, code) => {
-    const l = lang ? lang.trim().toLowerCase() : 'code';
-    const c = esc(code.trim());
-    return `<div class="code-box"><div class="code-head"><span>${l}</span><button class="copy-btn" onclick="copyCode(this)">📋 کپی کد</button></div><pre><code class="language-${l}">${c}</code></pre></div>`;
-  });
-
-  // بولد کردن و کد خطی
-  s = s.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
-  s = s.replace(/`([^`]+)`/g, '<code style="background:#1e2430;padding:2px 6px;border-radius:6px;font-size:13px;color:#38bdf8;direction:ltr;display:inline-block;">$1</code>');
-  return s;
-}
-
-  
-  try {
-    const res = await fetch('/api/chat', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        messages: [{ role: 'system', content: SYS }, ...hist.slice(-10)]
-      })
-    });
-
-    if (!res.ok) {
-      const err = await res.json().catch(() => ({}));
-      throw new Error(err.error || 'خطا در ارتباط با سرور');
-    }
-
-    const reader = res.body.getReader();
-    const decoder = new TextDecoder();
-    let buf = '';
-
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      buf += decoder.decode(value, { stream: true });
-      const lines = buf.split('\n');
-      buf = lines.pop() || '';
-
-      for (const line of lines) {
-        const clean = line.trim();
-        if (!clean.startsWith('data:')) continue;
-        const jsonStr = clean.slice(5).trim();
-        if (jsonStr === '[DONE]') continue;
-        try {
-          const parsed = JSON.parse(jsonStr);
-          const delta = parsed.choices?.[0]?.delta;
-          if (delta?.reasoning_content) {
-            b.innerHTML = '<div style="font-size:12px;opacity:0.6;margin-bottom:6px;"><i>🧠 در حال استدلال عمیق…</i></div>' + fmt(out);
-          }
-          if (delta?.content) {
-            out += delta.content;
-            b.innerHTML = fmt(out);
-          }
-          chat.scrollTop = chat.scrollHeight;
-        } catch {}
-      }
-    }
-
-    if (!out) b.textContent = '…';
-    hist.push({ role: 'assistant', content: out });
-    save();
-  } catch (e) {
-    console.error(e);
-    b.textContent = '⚠️ ' + (e.message || 'خطایی رخ داد');
-    hist.pop();
-  }
-
-  busy = false;
-  s.disabled = false;
-  window.lastAnswer = out;
-}
+hello(); t.oninput();
 </script>
+</body>
+  </html>
