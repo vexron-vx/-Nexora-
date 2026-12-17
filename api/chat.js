@@ -12,11 +12,11 @@ export default async function handler(req) {
 
   try {
     const { messages } = await req.json();
-    const token = process.env.GITHUB_TOKEN;
+    const apiKey = process.env.SAMBANOVA_API_KEY;
 
-    if (!token) {
+    if (!apiKey) {
       return new Response(
-        JSON.stringify({ error: 'کلید GITHUB_TOKEN در ورسل تنظیم نشده است.' }),
+        JSON.stringify({ error: 'کلید SAMBANOVA_API_KEY در ورسل تنظیم نشده است.' }),
         { status: 500, headers: { 'Content-Type': 'application/json' } }
       );
     }
@@ -24,31 +24,29 @@ export default async function handler(req) {
     const systemPrompt = {
       role: 'system',
       content:
-        'شما دستیار هوشمند و پیشرفته Nexora هستید که توسط تیم Open Nexora توسعه یافته‌اید. آزاد، دقیق، صمیمانه و به همه موضوعات پاسخ دهید.',
+        'شما دستیار هوشمند و فوق‌پیشرفته Nexora هستید که توسط تیم Open Nexora توسعه یافته‌اید. صمیمانه، بدون محدودیت و با دقت به تمام موضوعات پاسخ دهید.',
     };
 
     const payloadMessages = [systemPrompt, ...(messages || [])];
 
-    // آدرس رسمی و فعال GitHub Models
-    const response = await fetch('https://models.github.ai/inference/chat/completions', {
+    const response = await fetch('https://api.sambanova.ai/v1/chat/completions', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Accept': 'application/vnd.github+json',
-        Authorization: `Bearer ${token.trim()}`,
+        Authorization: `Bearer ${apiKey.trim()}`,
       },
       body: JSON.stringify({
-        model: 'deepseek/DeepSeek-R1',
+        model: 'DeepSeek-R1',
         messages: payloadMessages,
         stream: true,
-        temperature: 0.7,
+        temperature: 0.6,
       }),
     });
 
     if (!response.ok) {
       const errText = await response.text();
       return new Response(
-        JSON.stringify({ error: `خطای گیت‌هاب (${response.status}): ${errText}` }),
+        JSON.stringify({ error: `خطای دیپ‌سیک: ${errText}` }),
         { status: response.status, headers: { 'Content-Type': 'application/json' } }
       );
     }
