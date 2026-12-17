@@ -12,11 +12,11 @@ export default async function handler(req) {
 
   try {
     const { messages } = await req.json();
-    const apiKey = process.env.SAMBANOVA_API_KEY;
+    const apiKey = process.env.GROQ_API_KEY;
 
     if (!apiKey) {
       return new Response(
-        JSON.stringify({ error: 'کلید SAMBANOVA_API_KEY در ورسل تنظیم نشده است.' }),
+        JSON.stringify({ error: 'کلید GROQ_API_KEY در ورسل تنظیم نشده است.' }),
         { status: 500, headers: { 'Content-Type': 'application/json' } }
       );
     }
@@ -29,14 +29,14 @@ export default async function handler(req) {
 
     const payloadMessages = [systemPrompt, ...(messages || [])];
 
-    const response = await fetch('https://api.sambanova.ai/v1/chat/completions', {
+    const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${apiKey.trim()}`,
       },
       body: JSON.stringify({
-        model: 'gpt-oss-120b',
+        model: 'openai/gpt-oss-120b',
         messages: payloadMessages,
         stream: true,
         temperature: 0.6,
@@ -46,7 +46,7 @@ export default async function handler(req) {
     if (!response.ok) {
       const errText = await response.text();
       return new Response(
-        JSON.stringify({ error: `خطای سامبانوا: ${errText}` }),
+        JSON.stringify({ error: `خطای گروک: ${errText}` }),
         { status: response.status, headers: { 'Content-Type': 'application/json' } }
       );
     }
