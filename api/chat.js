@@ -1,46 +1,68 @@
-export const config = { runtime: 'edge' };
+export const config = {
+  runtime: 'edge',
+};
 
 export default async function handler(req) {
   if (req.method !== 'POST') {
-    return new Response('Method Not Allowed', { status: 405 });
+    return new Response(JSON.stringify({ error: 'Method not allowed' }), {
+      status: 405,
+      headers: { 'Content-Type': 'application/json' },
+    });
   }
 
   try {
     const { messages } = await req.json();
-    const apiKey = process.env.DEEPSEEK_API_KEY;
+    const token = process.env.GITHUB_TOKEN;
 
-    if (!apiKey) {
-      return new Response(JSON.stringify({ error: 'کلید DEEPSEEK_API_KEY در ورسل تنظیم نشده است' }), {
-        status: 500,
-        headers: { 'Content-Type': 'application/json' }
-      });
+    if (!token) {
+      return new Response(
+        JSON.stringify({ error: 'کلید دسترسی در ورسل تنظیم نشده است.' }),
+        { status: 500, headers: { 'Content-Type': 'application/json' } }
+      );
     }
 
-    // اتصال مستقیم به غول ۶۷۱ میلیاردی دیپ‌سیک (DeepSeek-R1)
-    const response = await fetch('https://api.deepseek.com/chat/completions', {
+    const systemPrompt = {
+      role: 'system',
+      content:
+        'شما دستیار هوشمند و پیشرفته Nexora هستید که توسط تیم Open Nexora توسعه یافته‌اید. آزاد، دقیق، صمیمانه و به همه موضوعات پاسخ دهید.',
+    };
+
+    const payloadMessages = [systemPrompt, ...(messages || [])];
+
+    const response = await fetch('https://models.inference.ai.azure.com/chat/completions', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${apiKey.trim()}`
+        Authorization: `Bearer ${token}`,
       },
       body: JSON.stringify({
-        model: 'deepseek-reasoner', // آخرین مدل ۶۷۱ میلیارد پارامتری دارای استدلال عمیق
-        messages,
-        stream: true
-      })
+        model: 'DeepSeek-R1',
+        messages: payloadMessages,
+        stream: true,
+        temperature: 0.7,
+      }),
     });
 
+    if (!response.ok) {
+      const errText = await response.text();
+      return new Response(
+        JSON.stringify({ error: `خطا در برقراری ارتباط با مدل: ${errText}` }),
+        { status: response.status, headers: { 'Content-Type': 'application/json' } }
+      );
+    }
+
     return new Response(response.body, {
+      status: 200,
       headers: {
-        'Content-Type': 'text/event-stream',
+        'Content-Type': 'text/event-stream; charset=utf-8',
         'Cache-Control': 'no-cache',
-        'Connection': 'keep-alive'
-      }
+        Connection: 'keep-alive',
+      },
     });
   } catch (err) {
-    return new Response(JSON.stringify({ error: err.message }), {
-      status: 500,
-      headers: { 'Content-Type': 'application/json' }
-    });
+    return new Response(
+      JSON.stringify({ error: err.message || 'خطای سرور' }),
+      { status: 500, headers: { 'Content-Type': 'application/json' } }
+    );
   }
 }
