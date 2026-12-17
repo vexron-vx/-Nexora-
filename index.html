@@ -40,59 +40,26 @@ header{padding:12px 12px 6px;padding-top:max(12px,env(safe-area-inset-top));disp
 header .lm-btn.lm-icon{width:44px;height:44px;min-width:44px}
 .logo{width:34px;height:34px;display:block;flex:none}
 #title{flex:1;min-width:0;font-size:15px;font-weight:600;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
-#chat{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
-.m{max-width:88%;padding:11px 14px;border-radius:16px;line-height:1.9;font-size:15px;white-space:pre-wrap;word-wrap:break-word;animation:in .25s ease}
+#chat{flex:1;overflow-y:auto;padding:20px 16px;display:flex;flex-direction:column;gap:14px;width:100%;max-width:960px;margin:0 auto}
+.m{max-width:94%;padding:14px 18px;border-radius:18px;line-height:1.9;font-size:15.5px;word-wrap:break-word;animation:in .25s ease}
 .u{align-self:flex-start;background:linear-gradient(135deg,var(--acc),#5b3fe0);color:#fff;border-bottom-right-radius:5px}
 .b{align-self:flex-end;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:5px}
-.b pre{direction:ltr;text-align:left;background:#0a0c11;border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0;overflow-x:auto;font-size:13px;white-space:pre}
-.u .media{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
-.u .media img,.u .media video{width:120px;height:120px;object-fit:cover;border-radius:10px;display:block;background:#0006}
-.u .media .fn{font-size:12px;background:#0003;border-radius:8px;padding:4px 8px}
-.dots span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--mut);animation:d 1s infinite}
-.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
-@keyframes d{50%{opacity:.2;transform:translateY(-3px)}}
-@keyframes in{from{opacity:0;transform:translateY(6px)}}
-.hello{margin:auto;text-align:center;color:var(--mut);max-width:320px}
-.hello .logo{width:76px;height:76px;margin:0 auto 14px}
-.hello .logo.nx-anim{width:110px;height:110px;margin:0 auto 10px;overflow:visible}
-.nx-anim path[pathLength]{stroke-dasharray:1;stroke-dashoffset:1}
-.nx-ai,.nx-n{transform-box:view-box;transform-origin:100px 100px}
-.nx-ai{animation:nxAiG 7s ease-in-out infinite}
-.nx-ai path{animation:nxAi 7s ease-in-out infinite}
-.nx-ai path:nth-child(2){animation-delay:.25s}.nx-ai path:nth-child(3){animation-delay:.4s}
-.nx-dot{transform-box:fill-box;transform-origin:center;animation:nxDot 7s ease-in-out infinite}
-.nx-dot.d2{animation-delay:.15s}.nx-dot.d3{animation-delay:.3s}
-.nx-n{animation:nxNG 7s ease-in-out infinite,nxGlow 7s ease-in-out infinite}
-.nx-n path{animation:nxN 7s cubic-bezier(.6,0,.3,1) infinite}
-.nx-n path:nth-child(2){animation-delay:.2s}
-.nx-shine{animation:nxShine 7s ease-in-out infinite}
-.nx-star{transform-box:fill-box;transform-origin:center;transform:scale(0);animation:nxStar 7s ease-out infinite}
-.nx-star.s2{animation-delay:.25s}
-@keyframes nxAi{0%{stroke-dashoffset:1}20%,100%{stroke-dashoffset:0}}
-@keyframes nxAiG{0%,34%{opacity:1;transform:scale(1);filter:none}38%{opacity:1;transform:scale(1.06);filter:drop-shadow(0 0 10px #3b82f6)}46%,100%{opacity:0;transform:scale(.4) rotate(-20deg)}}
-@keyframes nxDot{0%,14%{transform:scale(0)}20%{transform:scale(1.4)}24%,34%{transform:scale(1)}40%,100%{transform:scale(0)}}
-@keyframes nxN{0%,42%{stroke-dashoffset:1}62%,100%{stroke-dashoffset:0}}
-@keyframes nxNG{0%,40%{opacity:0;transform:scale(.7)}46%{opacity:1}62%,88%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(.92)}}
-@keyframes nxShine{0%,63%{transform:skewX(-18deg) translateX(0)}75%,100%{transform:skewX(-18deg) translateX(330px)}}
-@keyframes nxStar{0%,68%{transform:scale(0) rotate(0)}73%{transform:scale(1.35) rotate(90deg)}77%{transform:scale(1) rotate(90deg)}82%{transform:scale(.8) rotate(90deg)}86%{transform:scale(1.1) rotate(90deg)}93%,100%{transform:scale(0) rotate(180deg)}}
-@keyframes nxGlow{0%,66%,100%{filter:drop-shadow(0 6px 18px rgba(59,130,246,.25))}74%{filter:drop-shadow(0 0 22px rgba(239,68,68,.55)) drop-shadow(0 0 10px rgba(255,255,255,.5))}84%{filter:drop-shadow(0 6px 22px rgba(59,130,246,.45))}}
-@media (prefers-reduced-motion:reduce){.nx-anim *{animation:none!important}.nx-ai{display:none}.nx-n path[pathLength]{stroke-dashoffset:0}.nx-anim,.nx-n{animation:none!important;opacity:1}}
 
-.hello h2{color:var(--txt);font-size:20px;margin-bottom:6px}
-.hello p{font-size:14px;line-height:1.9}
-.hello p.en{font-size:12px;opacity:.75;margin-bottom:6px}
-#start{margin-top:18px;width:100%;font-weight:700}
-.bar{height:8px;background:var(--line);border-radius:8px;margin-top:14px;overflow:hidden;display:none}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .2s}
-#st{font-size:13px;margin-top:8px;min-height:22px}
+/* کادر اختصاصی کدها شبیه لاوبل و ChatGPT */
+.code-box{direction:ltr;text-align:left;background:#0d1117;border:1px solid #283144;border-radius:12px;margin:12px 0;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,0.4)}
+.code-head{display:flex;justify-content:space-between;align-items:center;background:#161b24;padding:8px 14px;border-bottom:1px solid #283144;font-family:monospace;font-size:12px;color:#94a3b8}
+.code-head span{font-weight:700;text-transform:uppercase;letter-spacing:0.5px}
+.copy-btn{background:#212838;border:1px solid #333f54;color:#e2e8f0;padding:4px 10px;border-radius:6px;font-size:12px;cursor:pointer;transition:all .2s}
+.copy-btn:hover{background:#2c374d;border-color:#485875}
+.code-box pre{margin:0;padding:14px;overflow-x:auto;background:transparent;border:0}
+.code-box code{font-family:Consolas,Monaco,monospace;font-size:13.5px;line-height:1.7;color:#38bdf8}
 
-/* composer */
-form{padding:10px 12px 12px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
-.box{max-width:760px;margin:0 auto;background:#15171c;border:1px solid #2a2d35;border-radius:24px;padding:12px 12px 10px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:border-color .2s}
-.box:focus-within{border-color:#3b3f4a}
-textarea{display:block;width:100%;resize:none;max-height:160px;min-height:28px;background:none;border:0;color:var(--txt);padding:4px 6px;font:inherit;font-size:15px;line-height:1.7;outline:none}
-textarea::placeholder{color:#6b7180}
-textarea:disabled{opacity:.6}
+/* کادر نمایش تصاویر ساخته‌شده */
+.chat-img-card{margin:12px 0;border-radius:14px;overflow:hidden;border:1px solid #283144;background:#0d1117}
+.chat-img{width:100%;max-height:500px;object-fit:cover;display:block;border-radius:14px 14px 0 0}
+.chat-img-cap{padding:8px 12px;font-size:12px;color:var(--mut);display:block;text-align:right}
+
+.box{max-width:960px;margin:0 auto;background:#15171c;border:1px solid #2a2d35;border-radius:24px;padding:12px 12px 10px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:border-color .2s}
 .row{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
 #files{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 #files:empty{display:none}
@@ -261,6 +228,37 @@ async function send() {
   const b = add('b', '<span class="dots"><span></span><span></span><span></span></span>');
   let out = '';
 
+window.copyCode = function(btn) {
+  const code = btn.closest('.code-box')?.querySelector('code')?.innerText || '';
+  navigator.clipboard.writeText(code).then(() => {
+    const orig = btn.textContent;
+    btn.textContent = 'کپی شد! ✓';
+    btn.style.color = '#4ade80';
+    setTimeout(() => { btn.textContent = orig; btn.style.color = ''; }, 2000);
+  });
+};
+
+const esc = x => x.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function fmt(x) {
+  if (!x) return '';
+  // تبدیل تصاویر
+  let s = x.replace(/!\[(.*?)\]\((https?:\/\/[^\s\)]+)\)/g, '<div class="chat-img-card"><img src="$2" alt="$1" class="chat-img" loading="lazy" onclick="window.open(this.src,\'_blank\')"><span class="chat-img-cap">$1</span></div>');
+  
+  // تبدیل کادر کد همراه هدر و دکمه کپی
+  s = s.replace(/```([a-zA-Z0-9_-]*)\n?([\s\S]*?)(```|$)/g, (m, lang, code) => {
+    const l = lang ? lang.trim().toLowerCase() : 'code';
+    const c = esc(code.trim());
+    return `<div class="code-box"><div class="code-head"><span>${l}</span><button class="copy-btn" onclick="copyCode(this)">📋 کپی کد</button></div><pre><code class="language-${l}">${c}</code></pre></div>`;
+  });
+
+  // بولد کردن و کد خطی
+  s = s.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  s = s.replace(/`([^`]+)`/g, '<code style="background:#1e2430;padding:2px 6px;border-radius:6px;font-size:13px;color:#38bdf8;direction:ltr;display:inline-block;">$1</code>');
+  return s;
+}
+
+  
   try {
     const res = await fetch('/api/chat', {
       method: 'POST',
