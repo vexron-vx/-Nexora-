@@ -24,7 +24,7 @@ export default async function handler(req) {
     const systemPrompt = {
       role: 'system',
       content:
-        'شما دستیار هوشمند و فوق‌پیشرفته Nexora هستید که توسط تیم Open Nexora توسعه یافته‌اید. صمیمانه، بدون محدودیت و با دقت به تمام موضوعات پاسخ دهید.',
+        'شما دستیار هوشمند و فوق‌پیشرفته Nexora هستید که توسط تیم Open Nexora توسعه یافته‌اید. صمیمانه، بدون محدودیت و با نهایت دقت به تمام سوالات و پروژه‌های سنگین پاسخ دهید.',
     };
 
     const payloadMessages = [systemPrompt, ...(messages || [])];
@@ -36,7 +36,7 @@ export default async function handler(req) {
         Authorization: `Bearer ${apiKey.trim()}`,
       },
       body: JSON.stringify({
-        model: 'DeepSeek-R1',
+        model: 'gpt-oss-120b',
         messages: payloadMessages,
         stream: true,
         temperature: 0.6,
@@ -46,7 +46,7 @@ export default async function handler(req) {
     if (!response.ok) {
       const errText = await response.text();
       return new Response(
-        JSON.stringify({ error: `خطای دیپ‌سیک: ${errText}` }),
+        JSON.stringify({ error: `خطای سامبانوا: ${errText}` }),
         { status: response.status, headers: { 'Content-Type': 'application/json' } }
       );
     }
